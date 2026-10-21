@@ -91,7 +91,7 @@ without depending on it (`CATALOG.md` §0).
 | 9 | `simplify`, `over-engineering-review` | — |
 | 10 | `ship` | `gandalf` |
 | 11 | `finish`, `merge-worktree` | — |
-| cross-cutting | `deprecation-migration`, `handoff`, `choose-model`, `dispatch-parallel`, `extract-conventions`, `writing-skills`, `writing-agents`, `testing-blocks`, `distributing-blocks`, `maintaining-blocks`, `source-freshness`, `using-mentis` | — |
+| cross-cutting | `deprecation-migration`, `codebase-docs`, `handoff`, `choose-model`, `dispatch-parallel`, `extract-conventions`, `writing-skills`, `writing-agents`, `testing-blocks`, `distributing-blocks`, `maintaining-blocks`, `source-freshness`, `using-mentis` | — |
 
 ## 3. The two guarantees that hold it together
 
