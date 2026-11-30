@@ -8,7 +8,9 @@
    characters, a maximum that is not set too low (around 64 to 256 is its suggestion), no silent
    modification or truncation of the input, and every valid Unicode character allowed, including
    whitespace. A silent truncation means two different passwords verify as the same one, and a
-   maximum of 20 rejects the password manager's output.
+   maximum of 20 rejects the password manager's output. The Copenhagen minimum of 8 is lower than NIST SP 800-63B-4
+   §3.1.1.2, which sets 15 characters for a password used as the only factor and 8 only when it is one factor
+   among several (re-read 2026-10-21); pick the floor for the way your login works, not by copying the lower number.
 2. **Check for weak and leaked passwords.** The source suggests a strength estimator such as `zxcvbn` and
    the haveibeenpwned range API for leaks: hash the candidate with SHA-1, hex-encode it, send only the
    first 5 characters, and compare the returned suffixes locally. The full hash never leaves your server.

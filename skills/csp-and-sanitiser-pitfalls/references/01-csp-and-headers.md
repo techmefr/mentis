@@ -87,3 +87,12 @@
     (`credential-lifecycle-pitfalls` §2.4), and loosening it site-wide reopens that leak.
 14. **Removing `X-Powered-By` is cosmetic.** The README says it offers very limited security benefit and that
     Express has its own switch for it. Do not count it as a control.
+15. **`frame-ancestors` does not fall back to `default-src`.** CSP Level 3 (§6.4.2) says so explicitly, so a
+    policy that is only `default-src 'none'` or `'self'` still lets any site embed the page. Symptom: the page
+    renders inside a hostile frame although the policy looks strict. Check: look for `frame-ancestors` in the real
+    header, not for `default-src`. Fix: name the directive. It is ignored in a `<meta>` policy (§3.3), so it
+    belongs in the header. Re-read 2026-10-21 (W3C CSP Level 3).
+16. **HSTS is ignored over plain HTTP.** RFC 6797 §8.1 has the client ignore the header when it arrives over an
+    insecure transport, so it protects only from the first secure response onward; `max-age` is required and
+    `includeSubDomains` optional (§6.1). `preload` is not a header directive of the RFC (it describes a
+    browser-shipped preload list, §12.3). Re-read 2026-10-21.

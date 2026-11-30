@@ -1,6 +1,6 @@
 # multi-tenancy-isolation-models-pitfalls §1 — Isolation models
 
-All points in this file are own guidance from craft knowledge; nothing was read from a source for it.
+All points in this file are own guidance from craft knowledge unless a point carries a re-read credit; re-read 2026-10-21 against the Azure Architecture Center page on storage and data for multitenant solutions (which confirms: reporting across isolated tenants is easier through a central warehouse fed by each tenant than by querying every database, §1.2.4; tenants needing their own keys, separate backup policies or other regions push towards stronger isolation, §1.2.1; a mix of a shared database for most tenants and dedicated ones for others is a normal pattern, §1.1.5; per-tenant schema customisation in a shared schema is hard) and its table-per-tenant antipattern (many tables per tenant in one database does not scale; that page says nothing about the schema-per-tenant shape, so §1.1.2's thresholds stay own guidance).
 
 ## 1.1 The four shapes
 1. **Shared tables with a tenant column (row isolation).** Cheapest to run and to migrate, weakest wall: one missing filter leaks, and one large tenant shares indexes and vacuum with everyone. Symptom of outgrowing it: a few tenants hold most rows and every query plan is dominated by them; a customer demands separate backups.

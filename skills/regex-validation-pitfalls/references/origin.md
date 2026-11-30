@@ -56,3 +56,8 @@ page and the guide's survey table say it is. Decision: use `\z` (§1.8).
 ## Related blocks
 `skills/security-hardening`, `skills/csp-and-sanitiser-pitfalls`, `skills/node-async-performance`,
 `skills/dotnet-async-exception-pitfalls`.
+
+## Source and verification pass 2026-10-21
+Re-opened the OpenSSF guide (CC-BY-4.0: platform table, `fullmatch`, RE2/NonBacktracking examples and `{0,4}` bounded repetition match; the PCRE JIT remark, the JavaScript stage 2 proposal and a .NET timeout recommendation were not on the guide page this time, so they stay unverified here), the Python `re` documentation (corrected: `\z` exists from 3.14 and `\Z` is an alias; `fullmatch` since 3.4; `$` permissive: match), the Java 21 `Pattern` documentation (corrected: `$` is permissive in non-multiline mode, contradicting the guide's table row), Go `regexp/syntax` (`$` behaves like `\z`: match), the PHP modifier page (`D` makes `$` end-only, ignored with `m`: match), the Ruby `Regexp` page (`^` and `$` always line anchors, `\A`, `\z`: match) and the .NET options page (NonBacktracking since .NET 7, not combinable with RightToLeft or ECMAScript, assumes trusted patterns: match, plus the new caveat in §2.2).
+Tally: 22 points checked, 17 confirmed, 3 corrected (Python `\z` status in the table and in §1.9, Java `$`), 1 newly sourced (the .NET trusted-pattern caveat), 4 unverified (PCRE JIT note, JavaScript stage 2, .NET timeout recommendation, POSIX date).
+Independent verification 2026-10-21: 22 checked, 17 matched, 3 corrected, 4 unverified.

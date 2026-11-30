@@ -21,11 +21,11 @@
    |---|---|---|---|
    | POSIX BRE and ERE, ECMAScript (JavaScript) | `^` | `$` | no |
    | Perl, .NET and C# | `^` or `\A` | `\z` (not `$`) | yes |
-   | Java | `^` or `\A` | `\z` (`$` works but sources conflict, §1.8) | no, disputed |
+   | Java | `^` or `\A` | `\z` (`$` is permissive in the Java 21 `Pattern` documentation, §1.8) | yes, per the Java documentation (the guide's table says no) |
    | PHP | `^` or `\A` | `\z`, or `$` with the `D` modifier | yes |
    | PCRE | `^` or `\A` | `\z`, or `$` with `PCRE2_DOLLAR_ENDONLY` | yes |
    | Go, Rust `regex` crate, RE2 | `^` or `\A` | `\z` or `$` | no |
-   | Python | `^` or `\A` | `\Z` (not `$`, not `\z`) | yes |
+   | Python | `^` or `\A` | `\Z` before 3.14 (not `$`); `\z` from 3.14, where `\Z` is an alias | yes |
    | Ruby | `\A` (not `^`) | `\z` (not `$`) | yes |
 
    "Permissive" means that `^cat$` also accepts `cat` followed by a newline.
@@ -53,14 +53,18 @@
    guide cites the Rails security guide and a static analyser that warns on `^` and `$` in Ruby. Prefer
    `\A` and `\z` wherever the platform supports them.
 8. **Decision for Java.** The guide's table says `$` is not permissive there and its own tests on several JDK
-   versions agree, but one vendor's current documentation describes it as permissive and its survey table marks
-   it "yes". The guide itself concludes that `\z` is the safer choice, so use `\z` and leave the question of
-   `$` aside.
+   versions agree, but the Java 21 `Pattern` documentation says non-multiline `$` also matches just before a final
+   line terminator (and its terminators include `
+`, ``, ` ` and ` `, not only `
+`), and the
+   guide's survey table marks it "yes". Read 2026-10-21: the documentation is the more reliable of the two, so
+   treat `$` as permissive on Java and use `\z`.
 9. **`\A` and `\z` are not everywhere yet; this is moving.** The guide reports that JavaScript lacks them (a
-   proposal sits at stage 2), that Python agreed in 2025 to add `\z` beside `\Z` and implemented it, and that
+   proposal sits at stage 2), that Python agreed in 2025 to add `\z` beside `\Z` (the Python 3 `re` documentation marks `\z` "added in 3.14"
+   and describes `\Z` as the same thing kept for compatibility, re-read 2026-10-21), and that
    the POSIX committee accepted `\A` and `\z` for extended regexes, with the rationale page giving both 2024
    and 2025 as the date. Own guidance: do not depend on them in a toolchain you have not tested; on Python use
-   `fullmatch` or `\Z` unless your minimum version is verified to accept `\z`, and in JavaScript or POSIX tools
+   `fullmatch` (available since 3.4) or `\Z` unless your minimum version is 3.14 or later, and in JavaScript or POSIX tools
    use `^` and `$` in normal mode.
 10. **Prefer a library validator for a common type.** The guide says that for types common enough to ship with
     validators (an integer, an email address), consider those; regexes are for application-specific shapes. A

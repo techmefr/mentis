@@ -47,3 +47,8 @@ re-read, not copied.
 ## Related blocks
 `skills/auth-session-conventions`, `skills/jwt-verification`, `skills/oauth-oidc-client-pitfalls`,
 `skills/security-hardening`.
+
+## Source and verification pass 2026-10-21
+Re-opened all six Copenhagen Book pages (now served from the `copenhagen.pilcrowonpaper.com` host, the old host redirects) and the libsodium default-hash page. Every number checked matched: minimum 8 characters, 64 to 256 maximum, Argon2id 19456 KiB / 2 / 1, scrypt 16384 / 16 / 1 / 64, bcrypt 10, 120-bit salt, 72/50-byte bcrypt caps, 10 minutes after 10 failures, 5-character range prefix, reset token an hour and at most 24, `strict-origin`, email codes 8 digits or 6 characters, at least 15 minutes (1 to 24 hours), about 10 attempts an hour, 255-character email maximum, TOTP 160-bit SHA-1 secret, 15 to 60 minutes after the 5th failure, SMS about 5 minutes, recovery codes 40 bits / 10 hex, tokens 112 bits (120 to 256 good range), 15 bytes in base32 is 24 characters, SHA-256 for reset tokens, MySQL case note, UUIDv4 122 bits, modulo bias about 1 in 250 million; libsodium `needs_rehash` 1/0/-1, `opslimit` 3, 64 MiB interactive, about one second. New fact: the Copenhagen pages for MFA, email verification and server-side tokens carry a banner that they are replaced and no longer maintained (the successor is named on the page), so the lifetimes are a frozen snapshot, and the §1.1 minimum is now contrasted with NIST SP 800-63B-4.
+Tally: 46 points checked, 46 confirmed, 0 corrected, 1 newly sourced (NIST contrast, §1.1), 5 unverified (items listed under Not verified: the standards-age check, RFC 4226/6238, haveibeenpwned, scrypt page, libsodium AEAD pages).
+Independent verification 2026-10-21: 46 checked, 46 matched, 0 corrected, 5 unverified.

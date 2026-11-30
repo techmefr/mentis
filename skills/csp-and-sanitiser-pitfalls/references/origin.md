@@ -50,3 +50,8 @@ None found. The two READMEs do not overlap except on Trusted Types and CSP, and 
 ## Related blocks
 `skills/security-hardening`, `skills/regex-validation-pitfalls`, `skills/credential-lifecycle-pitfalls`,
 `skills/package-manager-supply-chain-pitfalls`.
+
+## Source and verification pass 2026-10-21
+Re-opened the Helmet README (default directive list, HSTS `max-age=31536000; includeSubDomains`, `preload` false, referrer `no-referrer`, COOP/CORP `same-origin`, `Origin-Agent-Cluster`, `X-Frame-Options` `SAMEORIGIN`, `X-XSS-Protection` `0`, `reportOnly`, `useDefaults`, `null`, `dangerouslyDisableDefaultSrc`, 32-byte hex nonce, Safari note, "very little validation", `X-Powered-By`: all match), the DOMPurify README (URI protocol list, `USE_PROFILES` overriding `ALLOWED_TAGS`, jsdom 19.0.0 to 20.0.0, happy-dom, `isSupported`, Trusted Types policy name and `TypeError`, non-re-entrant, `setConfig`, `afterSanitize*`, mailing list, MPL-2.0 OR Apache-2.0 badge: all match), W3C CSP Level 3 (report-only; `frame-ancestors` ignored in meta and no `default-src` fallback, newly added as §1.15; whether `'unsafe-inline'` is ignored beside a nonce was in a truncated part: unverified), RFC 6797 (new §1.16), W3C Trusted Types (policy-name allow-list behaviour in a truncated part: unverified; that point rests on the DOMPurify README).
+Tally: 34 points checked, 34 matched README text, 0 corrected, 2 newly sourced and added, 2 unverified (the `'unsafe-inline'` with nonce interaction, the Trusted Types name blocking). Own-guidance markers stay.
+Independent verification 2026-10-21: 34 checked, 34 matched, 0 corrected, 2 unverified.

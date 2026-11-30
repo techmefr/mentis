@@ -16,8 +16,8 @@ rule has none.
 4. **Encrypt with an authenticated mode, and never reuse a nonce under the same key.** An authenticated
    encryption scheme must be given a distinct nonce for every call under a given key (RFC 5116, §2.1), and
    the key must itself be uniformly random. For the widely used Galois/counter mode, reusing a nonce
-   exposes plaintext and breaks the integrity guarantee entirely (to confirm against RFC 5116, security
-   considerations: the exact wording was not re-read). Never hard-code a nonce, never derive it from a constant, and where
+   exposes the XOR of the two plaintexts and lets an attacker recover the authentication key, which makes
+   forgeries easy (RFC 5116, nonce-reuse discussion under its GCM definition, re-read 2026-10-21). Never hard-code a nonce, never derive it from a constant, and where
    several writers share a key, have them partition the nonce space or let the library generate it.
 5. **Passwords are hashed with a memory-hard password hash, salted per password, never with a plain fast
    hash and never encrypted.** For Argon2id the standard gives two parameter sets (RFC 9106, §4): one with
@@ -26,8 +26,9 @@ rule has none.
    memory and passes to the time you can afford. Take the parameters from the current standard or the
    library's documented defaults and record them next to the code; do not invent a cost. Length and
    composition policy belong to `auth-session-conventions`: the digital identity guideline (NIST SP 800-63B,
-   rev. 4, §3.1.1.2) requires verifiers to accept at least 64 characters, forbids composition rules, and
-   requires comparison with a blocklist of compromised passwords.
+   rev. 4, §3.1.1.2) sets a minimum of 15 characters for a password used alone (8 when it is only one factor of several),
+   says verifiers should allow a maximum of at least 64 characters, forbids other composition rules, and
+   requires comparison of the whole password with a blocklist of commonly used or compromised passwords.
 6. **Keys never live in source, in the repository, in a client bundle or in a log.** They come from the
    platform key store or the secret manager of the deployment (§4), are scoped to one purpose each, and have
    a documented rotation path before the first release. Where the platform offers hardware-backed storage,

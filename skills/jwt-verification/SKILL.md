@@ -28,8 +28,8 @@ because the tests pass with a token the test itself signed.
    header at its word: the attacker signs with HS256, using the public key as the HMAC secret, and a verifier
    that accepts both algorithms with one key variable validates it. The mechanism is that "the key" is a single
    value whose meaning changes with the algorithm. One allowlist, one key per algorithm, no shared variable.
-3. **`none` is rejected, always.** An unsigned token is valid by its own header. RFC 8725 section 3.2 allows it
-   only where something else already authenticates the token, which is never the case for a bearer token
+3. **`none` is rejected, always.** An unsigned token is valid by its own header. RFC 8725 section 3.2 says a library
+   should not consume one unless the caller explicitly asks for it, which has no place for a bearer token
    arriving over HTTP. A pinned allowlist removes it without a special case.
 4. **Pin the issuer and the audience.** Both are checked against constants in your configuration, never
    against values found in the token. Without `iss`, a token signed by any party holding the same keys passes;
@@ -63,7 +63,7 @@ because the tests pass with a token the test itself signed.
    service that issues and verifies its own tokens and shares the key with no one; the moment a second service
    verifies, it can also forge. Sign with the private key, verify with the public key or a JWKS endpoint.
 2. **Secrets are long, random and out of the source.** An HMAC key comes from a CSPRNG at the length the
-   algorithm demands (RFC 8725 section 3.5 rules out human-memorable passwords as MAC keys), is read from the
+   algorithm demands (RFC 8725 section 3.5 rules out human-memorable passwords as MAC keys directly), is read from the
    environment or a vault, and the application refuses to start when it is missing or empty. A development
    default committed "for convenience" is a production default within a month. General secret handling is in
    `skills/security-hardening` section 4.
@@ -73,8 +73,9 @@ because the tests pass with a token the test itself signed.
    it, stop signing with the old one, and remove the old one after the longest-lived token it signed has
    expired. Without this, a rotation that swaps the key in place logs every user out at once.
 4. **`kid` is an untrusted lookup string.** It is matched against the trusted set and nothing else: never
-   interpolated into a file path or a query, and `jku`, `x5u` and an embedded `jwk` from the token are ignored
-   (RFC 8725 section 3.10). Fetch a JWKS only from a configured HTTPS URL, cached, with a bound on refetches so
+   interpolated into a file path or a query (RFC 8725 section 3.10 asks that `kid` cannot enable SQL or LDAP
+   injection). Treat `jku`, `x5u` and an embedded `jwk` from the token as untrusted too: the RFC asks for an
+   allowlist of URLs against server-side request forgery, and ignoring them outright is the simpler own rule. Fetch a JWKS only from a configured HTTPS URL, cached, with a bound on refetches so
    a stream of unknown `kid` values cannot turn your service into a request amplifier.
 
 ### 4. Revocation and storage
@@ -122,10 +123,11 @@ results as evidence. No pipeline checkpoint is claimed on the happy path alone.
 Written from RFC 8725 (JSON Web Token Best Current Practices), sections 3.1 to 3.12, and RFC 7519 (JSON Web
 Token), sections 4.1 and 7.2, both public standards, read 2026-10-08. Cross-checked against the official NestJS
 documentation (MIT, read 2026-10-08): its authentication chapter checks signature, `exp`, `iss` and `aud` on
-each request, requires a signing key of at least 32 bytes, suggests an asymmetric key when other services
-verify, offers a clock tolerance for another issuer's clock, and uses opaque, single-use, rotating refresh
-tokens with family revocation; its Passport recipe signs with a literal development secret flagged as not for
-production and shows no algorithm allowlist, which is why section 1 states it explicitly. Also cross-checked
+each request, requires a signing key of at least 32 bytes and refuses to start without it, suggests an asymmetric key when other services
+verify, suggests a 30-second clock tolerance for another issuer's tokens, and uses opaque, single-use, rotating refresh
+tokens with family revocation; the algorithm allowlist is not something that page spells out, which is why section 1 states it
+explicitly. (An earlier version of this note also said the NestJS Passport recipe signs with a literal
+development secret flagged as not for production; that was not found on the re-read page and is dropped.) Also cross-checked
 against two MIT agent-skill catalogues (amirtaherkhani NestJS skills; HoangNguyen0403 agent-skills-standard,
 read 2026-10-08), which list the same verification points in a line each. Two CC-BY-SA Node catalogues were
 read for ideas only; no text was taken. The pin existed as a single line in the React/Next.js block, and
@@ -133,3 +135,10 @@ read for ideas only; no text was taken. The pin existed as a single line in the 
 
 🟡 Maturity: written, never run on a real service. Library-specific option names (jsonwebtoken, jose,
 `@nestjs/jwt`) are left out on purpose: they were not verified against installed versions.
+
+Source and verification pass 2026-10-21: 9 points checked against RFC 8725 sections 3.1, 3.2, 3.5, 3.8 to 3.12, RFC 7519
+sections 4.1.4 and 4.1.5, RFC 7515 section 10.1 and the NestJS authentication page; 6 confirmed, 3 corrected
+(section 3.2 `none` wording, section 3.10 `kid` and `jku` wording, the NestJS note), 0 newly sourced, 3 unverified
+(the `typ`/`jti` revocation design, the HMAC-confusion attack mechanism, and the section 4 revocation store advice
+remain own guidance).
+Independent verification 2026-10-21: 9 checked, 6 matched, 3 corrected, 3 unverified.

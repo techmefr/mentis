@@ -67,8 +67,9 @@ read the current specification before writing a value you are not sure of (`skil
     commands from any page that can get a reference to the window. Compare against a literal, never
     against a substring or a pattern; when sending, name the target origin instead of the wildcard.
 14. **Never serve a secure page that loads an insecure sub-resource.** A script, stylesheet, frame or
-    request fetched over plain HTTP from a secure page is mixed content. Browsers block the active kinds
-    and may upgrade or warn on the passive ones (image, audio, video), and either way the page loses the
+    request fetched over plain HTTP from a secure page is mixed content. Browsers block the blockable kinds
+    (scripts, requests made from script) and the Mixed Content specification has them upgrade images, audio and
+    video to a secure address, blocking those that cannot be upgraded, and either way the page loses the
     guarantee it was served with. Reference everything by a secure scheme or a relative path, and treat a
     mixed-content warning in a build as a failure.
 15. **A form posts to a secure address, and a downgrade is a bug.** A page served securely whose form

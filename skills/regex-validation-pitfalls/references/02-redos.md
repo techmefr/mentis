@@ -13,7 +13,10 @@
    .NET, the `RegexOptions.NonBacktracking` option (introduced in .NET 7). Such engines can be orders of
    magnitude faster and have no catastrophic case, but they omit features such as backreferences, and the .NET
    option cannot be combined with `RightToLeft` or `ECMAScript` options. If a pattern needs a feature the safe
-   engine lacks, that is a reason to restructure the check, not to switch engines silently.
+   engine lacks, that is a reason to restructure the check, not to switch engines silently. The Microsoft documentation
+   (re-read 2026-10-21) adds a caveat: the .NET non-backtracking mode guards against expensive input, and the
+   engine still assumes the pattern itself is trusted, so it does not by itself make a user-supplied pattern
+   safe (§2.6).
 3. **Otherwise shape the pattern so it barely backtracks.** At each alternation the next character should choose
    the branch; at each optional repetition it should decide whether to repeat. Repetition inside repetition,
    such as `(a+)*`, is a common cause of needless backtracking. The guide says some tools can find these
