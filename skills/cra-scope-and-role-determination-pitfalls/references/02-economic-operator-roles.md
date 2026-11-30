@@ -41,7 +41,7 @@
    is in the chain, ask who holds this role and whether a mandate exists.
 7. **Chain evidence.** Article 23 requires economic operators, on request, to identify to market surveillance
    authorities who supplied them and, where available, whom they supplied, and to be able to present this for
-   a stated number of years. Re-read the period before citing. Own guidance: the product register keeps supplier
+   10 years after being supplied and 10 years after supplying (Article 23(2), re-read 2026-10-21). Own guidance: the product register keeps supplier
    and customer names per release.
 8. **Stop and escalate** when the role depends on contract wording, on who holds the trademark, or on
    whether a change is "substantial". Role is a legal conclusion; this block only prepares the facts.

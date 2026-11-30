@@ -20,9 +20,11 @@
 3. **Support period is a decision to write down.** Article 3(20) defines it; Article 13(8) says manufacturers
    determine it from the expected use time and user expectations, and the information taken into account goes in
    the technical documentation. Article 13(19) requires the end date, with at least month and year, to be stated
-   at purchase. Minimum lengths in the text are re-read by counsel before use. Own guidance: record the decision,
+   at purchase. Article 13(8) also sets a floor, re-read 2026-10-21: the support period is at least five years, or the expected
+   use time where that is shorter, and Article 13(9) keeps each security update available for 10 years or the
+   remainder of the support period, whichever is longer; counsel reads both before use. Own guidance: record the decision,
    the reasons, its owner and the date, and compare with the support periods of integrated third-party
-   components, which the article lists as a factor.
+   components that provide core functions, which the article lists as a factor manufacturers may take into account.
 4. **Record the manufacturer-side evidence early.** Article 13(7) says relevant cybersecurity aspects,
    including vulnerabilities learned of, are documented systematically and proportionately. Article 13(4)
    puts the risk assessment in the technical documentation. Own guidance: start the risk assessment file and the

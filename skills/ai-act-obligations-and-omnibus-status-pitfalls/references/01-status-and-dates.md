@@ -12,15 +12,19 @@
    and Article 78 from 2 August 2025 (Article 101 excepted); Article 6(1) and its obligations from 2 August 2027.
    Own guidance: that is the starting text, no longer the whole answer, see points 3 and 4.
 2. **The "Digital Omnibus on AI" began as a proposal.** COM(2025) 836 of 19.11.2025 proposed, among other things, to link
-   the high-risk rules to the availability of standards or support tools, to turn the AI literacy duty into an
-   encouragement, and to drop the registration of systems a provider has concluded are not high-risk under
-   Article 6(3). A proposal binds nobody. Own guidance: a news item or a vendor deck that says "the AI Act is delayed"
+   the high-risk rules to the availability of standards or support tools, to move the AI literacy duty from providers
+   and deployers to the Commission and the Member States, and to delete Article 49(2), the registration of systems a
+   provider has concluded are not high-risk under Article 6(3). Its high-risk dates hung on a Commission decision that
+   standards and support tools were available (6 or 12 months after it, with fixed back-stop dates). A proposal binds
+   nobody. Own guidance: a news item or a vendor deck that says "the AI Act is delayed"
    is evidence that something was proposed, not that it applies.
 3. **It was adopted.** The Legislative Observatory file shows the procedure as completed: Parliament decision at first
    reading on 16.06.2026, Council adoption on 29.06.2026, signature on 08.07.2026, publication in the Official
    Journal on 24.07.2026, as Regulation (EU) 2026/1744. Its Article 4 provides entry into force on the third day
-   after publication. Own guidance: the adopted act is not the proposal; several dates in the proposal differ from
-   the act, so read the act.
+   after publication. Compared on 2026-10-21: the act keeps no decision-linked mechanism and fixes the high-risk dates (point 4); it keeps
+   a softened literacy duty for providers and deployers (part 2 point 8); and it does not delete Article 49(2) (the act
+   has no point amending Article 49, and its point 42 only deletes points 7 and 9 of Annex VIII section B). Own
+   guidance: the adopted act is not the proposal, so read the act.
 4. **What the act changes on dates (Article 1 point 40, amending Article 113).** As read: Article 5(1) points (ba) and
    (bb) and Article 5(1a) and (1b) apply from 2 December 2026; Chapter III Sections 1, 2 and 3 (the high-risk
    requirements), with the exception of Article 6(5), apply from 2 December 2027 for systems classified high-risk under

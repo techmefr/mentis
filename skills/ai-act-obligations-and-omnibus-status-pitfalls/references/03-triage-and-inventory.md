@@ -30,8 +30,9 @@
    decision-making, when it meets one of four conditions (narrow procedural task, improving a completed human
    activity, detecting decision patterns without replacing human assessment, or a preparatory task); it is always
    high-risk if it profiles natural persons. A provider relying on it must document the assessment before placing on
-   the market. As originally published it must also register the system (Article 49(2)); the proposal wanted to
-   remove that registration and its fate in the act was not checked. Own guidance: record the assessment and which
+   the market. It must also register the system (Article 49(2)); the proposal wanted to delete that registration, but the act read
+   does not amend Article 49 and only trims Annex VIII section B (its point 42), so registration stays, with less
+   content to enter. Own guidance: record the assessment and which
    condition is claimed; whether it holds is a question for counsel.
 5. **The act adds clarifications on safety components (Article 6(1a) to (1c) as inserted).** Systems used solely for
    non-safety aspects of assistance, optimisation, efficiency, automation, convenience or quality control are not
@@ -47,10 +48,10 @@
    latest at the first interaction or exposure, in a clear and distinguishable way, and meet accessibility
    requirements. Own guidance: put the disclosure wording and its place in the interface in the inventory.
 7. **General-purpose models (Articles 3(63), 51, 53(1)).** A model with significant generality, able to perform a wide
-   range of tasks and to be integrated downstream. Systemic risk is attached to high impact capabilities, presumed above
-   a computation threshold written in the article, or to a Commission decision. Providers of such models must keep
+   range of tasks and to be integrated downstream. Systemic risk is attached to high impact capabilities, presumed when the cumulative training computation is greater than 10^25 floating point operations (Article 51(2),
+   amendable by delegated act), or by a Commission decision. Providers of such models must keep
    technical documentation, supply information to downstream integrators, keep a copyright-compliance policy and
-   publish a training-content summary. The threshold value and the list were not copied here. Own guidance: a team that
+   publish a training-content summary. Own guidance: a team that
    fine-tunes or integrates a model records which of the two it is, and asks counsel when it may be a provider of
    the model itself.
 8. **What to inventory.** Own guidance, one row per system or model: name; owner; intended purpose and the marketing

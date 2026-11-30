@@ -20,7 +20,9 @@
 3. **A role can move (Article 25(1)).** Where a distributor, importer, deployer or other third party puts its name on a
    high-risk system already on the market, substantially modifies one so that it stays high-risk, or changes the
    intended purpose of a non-high-risk system so that it becomes high-risk, it is treated as the provider of that
-   high-risk system. Contract terms allocating the duties otherwise are expressly not affected for the naming case.
+   high-risk system. Contract terms allocating the duties otherwise are expressly not affected for the naming case. The act read
+   replaces paragraphs 2 and 4 of Article 25 (the former provider's duty to cooperate, the written agreement with
+   suppliers of components), not paragraph 1.
    Own guidance: rebranding, fine-tuning for a new use or a new customer type are events to record, each one a
    question for counsel.
 4. **Intended purpose is defined by what the provider says (Article 3(12)).** It is the use the provider intended,
