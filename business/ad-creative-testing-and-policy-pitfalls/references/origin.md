@@ -88,3 +88,15 @@ links to neighbouring blocks.
 `business/paid-media-decision-pitfalls`, `business/ad-measurement-pitfalls`,
 `business/marketing-claim-substantiation-pitfalls`, `business/data-protection`,
 `skills/experiment-design-pitfalls`, `skills/metric-movement-diagnosis-pitfalls`, `skills/source-freshness`.
+
+## Source and verification pass 2026-10-21
+Points checked 13, confirmed 12, corrected 1, newly sourced 0, unverified 0. Pages re-opened on 2026-10-21: Google Ads
+policies overview (four areas, English text enforcing, disapproval with fix or appeal, suspension and strike system),
+LinkedIn Advertising Policies (review within about 24 hours, rejection reason and resubmission, discretion including
+after user feedback, suspension or termination, display and destination URL rules, pop-up and Back button rule,
+HTTPS for sensitive data, four rule groups), Meta split-testing guide in markdown form (mutually exclusive audiences,
+KPIs and confidence level fixed beforehand, one variable, comparable sizes, 2 to 7 creative cells, confidence by ad
+identifier), TikTok advertising policies overview (dated August 2025). Correction: §3.4a item 4 had described the
+TikTok overview as grouped into five named groups; the page is a flat list of articles and resources, text now says
+so. The block is mostly method rules; its checkable facts are the platform overview points above.
+Independent verification 2026-10-21: 13 checked, 12 matched, 1 corrected, 0 unverified.

@@ -40,7 +40,10 @@
    deployers disclose deepfakes, and disclose AI-generated or manipulated text published to inform the public on
    matters of public interest unless it has had human review and is under editorial responsibility. It says
    the code of practice is voluntary but the Article 50 duties are legal obligations, and that the Commission
-   published draft guidelines on 8 May 2026. Symptom: a disclosure sentence that says "reviewed by our editorial
+   published draft guidelines on 8 May 2026. Re-read 2026-10-21 (page updated 19 October 2026): the timeline now
+   shows the final code of practice published on 10 June 2026, the page says the Commission and the AI Board
+   confirmed it as an adequate voluntary tool, and it links a guidelines page on Article 50, so read that page
+   and not the draft. Symptom: a disclosure sentence that says "reviewed by our editorial
    team" to take the exemption when no review happened. Fix: this is exactly the false-claim case of 1.2.1.
 2. **Dates moved elsewhere in the Act**, so cite the Article 50 date from the Commission page and not from memory;
    a search summary mentioned a later date for labelling on systems already on the market, which was not

@@ -55,3 +55,17 @@ rule to state the signal and window of an engagement segment; the links to neigh
 `skills/metric-movement-diagnosis-pitfalls`, `skills/event-tracking-plan-pitfalls`,
 `business/email-deliverability-and-sender-requirements-pitfalls`, `business/data-protection`,
 `skills/source-freshness`.
+
+## Source and verification pass 2026-10-21
+Points checked 19, confirmed 18, corrected 1, newly sourced 0, unverified 0. Re-opened on 2026-10-21: Apple's Protect
+Mail Activity page (background download by default whether or not the mail is engaged with, two relays and what each
+knows, turn-off path, separate Hide IP Address), Mailchimp's open and click rates help page (image-download count,
+not 100 percent accurate, images-off, click counted as open, bot activity inflates opens and clicks), Microsoft's
+Safe Links overview (URL scanning and rewriting in mail flow, time-of-click verification; nothing on what the sender
+sees), RFC 8058 section 1 (anti-spam software fetches header resources automatically, sender cannot tell), and the
+raw files of the MIT repositories for the contradiction points (sendx: 1,000 per variant, 24 to 48 hour wait,
+month-on-month caveat, winning subject per segment, bot detection add-on; marketingskills: a 20 to 40 percent
+open benchmark in one file, "don't use open rate" and "turn off open tracking" in two others; hyperfx: conversion as
+success metric, open and click diagnostic). Correction: §2.4 item 5 said the vendor guide suggests "three comparable
+sends"; the guide says to track the next three campaigns and does not say comparable, text corrected.
+Independent verification 2026-10-21: 19 checked, 18 matched, 1 corrected, 0 unverified.

@@ -52,3 +52,19 @@ community, and the note on comparing weightings. The router, guardrails and link
 ## Related blocks
 `business/community-management`, `business/social-publishing`, `business/community-moderation-ladder-pitfalls`,
 `business/data-analytics`, `skills/source-freshness`.
+
+## Source and verification pass 2026-10-21
+Points checked 39, confirmed 39, corrected 0, newly sourced 0, unverified 0. Re-read on 2026-10-21 from the raw files
+of the credited repositories: the open source guide's metrics article (four questions in order, stars versus use,
+download definitions, conversion versus wrong audience, popular versus supported, inflow of contributors, casual
+contributors defined by the reader, response need not be action, stage times), the three CHAOSS working-group files
+(two timestamps, bot exclusion, role and activity-type filters; minimum contributions and maximum gap filters, share
+and repeat occasional contributors, reasons for occasional participation; burst causes, time box and outlier
+approach, qualitative questions), the social analytics skill (goal to one primary and about two supporting metrics,
+signal over vanity, lifetime snapshots, missing is not zero, decision at the end of a report, noise, attribution
+undercount figure present in the source and not carried), the pattern-analysis skill (30 or more posts, unreliable
+under 15, no analysis under 10, recency bias), the post-scoring skill (comment weighting labelled editorial, unknown
+counts are missing, no total implies prediction) and the trust-and-safety deck (a metric must be changeable, prevalence
+with severity, enforcement delay, CC0 licence file). All matched the block text; the block states the source's own
+thresholds as that source's choices.
+Independent verification 2026-10-21: 39 checked, 39 matched, 0 corrected, 0 unverified.

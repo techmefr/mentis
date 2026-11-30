@@ -44,8 +44,9 @@ beside it, and what it is compared with.
    guides quote open and click bands and the figures differ by guide and by industry; none was taken here,
    and an open-rate band is also affected by §1.
 4. **Never quote a vendor average as pass or fail.** It can be shown beside the result as context.
-5. **A single send is not a trend.** One vendor guide suggests three comparable sends before calling a baseline;
-   treat any such count as a convention and write the reason.
+5. **A single send is not a trend.** One vendor guide suggests tracking the next three campaigns before reading a trend (it
+   does not say they must be comparable); treat any such count as a convention, make the sends comparable
+   yourself, and write the reason.
 
 ## 2.5 Failure patterns
 - **Counter from the mail tool taken as the outcome.**

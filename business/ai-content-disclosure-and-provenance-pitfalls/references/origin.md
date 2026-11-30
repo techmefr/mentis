@@ -66,3 +66,16 @@ replacing the human owner. The router, guardrails and the links to `business/con
 ## Related blocks
 `business/content-creation`, `business/social-publishing`, `business/data-protection`,
 `business/legal-documents`, `business/licence-compliance`, `skills/source-freshness`.
+
+## Source and verification pass 2026-10-21
+Points checked 36, confirmed 35, corrected 1, newly sourced 0, unverified 2. Re-opened on 2026-10-21: the C2PA user
+experience recommendations 2.2 (every section number cited in the block, 3.3.2, 3.4.1, 3.4.2, 3.5.2, 3.6.1, 3.6.2,
+3.7.1, 3.7.2, 3.8.1, 3.8.2, 3.8.3, 3.8.5, exists with the stated content; the L1 placement advice is in 3.3.2 and not in
+a separate section), the European Commission page on the AI-generated content code of practice, the video platform
+help page on altered or synthetic content, the IPTC photo metadata user guide, and the contentforge design note
+(raw file on the default branch, MIT licence file re-read). Correction: 1.4.1 described only the draft guidelines of
+8 May 2026; the Commission page now lists the final code (10 June 2026) and a guidelines page, text updated.
+Unverified: the US trade commission influencer page was not re-opened (the fetch returned no text), so the placement
+lesson of 1.3.4 rests on the C2PA recommendation alone; the later labelling date for systems already on the market
+(1.4.2) is still not confirmed on an official page.
+Independent verification 2026-10-21: 36 checked, 35 matched, 1 corrected, 2 unverified.

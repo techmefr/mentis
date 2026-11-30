@@ -72,10 +72,11 @@ words, no wording kept.
    viewer can leave and come back with the browser's back button, and that pages collecting sensitive information
    use a secure connection. Symptom: an ad disapproved with perfect copy. Check the destination against the list
    on the platform's current page, per variant.
-4. **TikTok's overview groups its rules** into ad content and format, restricted products and services, conduct
-   and harm, rights and civic topics, and post-conversion and regional policies, with separate supporting pages
-   for advertiser eligibility, targeting and data (including housing, employment and credit), market-specific
-   rules and certificates for some industries. Its group on what happens after the click backs §3.2 item 5. The
+4. **TikTok's overview is a flat list of policy articles** (ad format and functionality, adult content, alcohol,
+   financial services, healthcare, misinformation, and others, ending with an after-conversion experience policy)
+   plus a separate list of resource pages (advertiser account policy, data collection standards, housing,
+   employment and credit, industries with certificate requirements, market-specific approval requirements). The
+   page itself does not sort them into named groups, so any grouping is ours. The after-conversion article backs §3.2 item 5. The
    overview page, as read, did not describe the review process, appeals or landing page rules; those were not read
    (the review-process article address returned an error page).
 5. **Policy lists differ by platform and by place.** Compare the group names above with §3.4 item 3 (Google's four
