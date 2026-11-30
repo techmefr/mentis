@@ -7,11 +7,10 @@ nothing arrives" reports are in the wiring or in the image, not in a component's
 The blocks are `receivers` (data in), `processors` (the middle, in listed order), `exporters` (data out),
 `connectors` (the output of one pipeline as the input of another) and `extensions` (not in the data path). The
 `service` block holds `extensions`, `pipelines` and `telemetry` (otelcol-doctor).
-1. **Defining a component does nothing until a `service.pipelines.<signal>` entry references it.** otelcol-doctor
-   calls such a config valid yet inert; Dash0 says the Collector rejects a config with a declared receiver,
-   processor or exporter that no pipeline uses. The sources disagree on what happens, so the rule is not about the
-   outcome: treat an unreferenced component as a defect, read the `service` block last, and learn what the
-   Collector version in use does by validating a config that has one.
+1. **Defining a component does nothing until a `service.pipelines.<signal>` entry references it.** The
+   OpenTelemetry configuration page says a component that is configured but not named in the `service` section is
+   not enabled (OTel configuration page). Treat an unreferenced component as a defect, read the `service` block last, and confirm on
+   the Collector version in use by validating a config that has one: Dash0 reports a rejection at startup instead.
 2. **A name used in a pipeline but not defined fails validation** (otelcol-doctor).
 3. **Pipelines are per signal.** `traces`, `metrics` and `logs` are separate, and a component must support the
    signal of the pipeline it sits in: the `prometheus` receiver is metrics-only, so in a `traces` pipeline it fails
@@ -22,13 +21,17 @@ The blocks are `receivers` (data in), `processors` (the middle, in listed order)
    (otelcol-doctor; Dash0).
 
 ## 1.2 Core versus contrib
-1. **Many common components ship only in the contrib distribution.** otelcol-doctor lists: the `prometheus`
-   receiver, `hostmetrics`, `filelog`, `kafka`, `resourcedetection`, the `transform` and `filter` processors,
-   `tail_sampling`, the `spanmetrics` connector and the `prometheusremotewrite` exporter. The list is the
-   source's, as of the commit in `origin.md`; check a component's own page for where it ships.
+1. **Which components ship in which distribution changes between releases, so a "contrib only" list ages.**
+   otelcol-doctor lists the `prometheus` receiver, `hostmetrics`, `filelog`, `kafka`, `resourcedetection`, the
+   `transform` and `filter` processors and the `prometheusremotewrite` exporter as contrib-only, but the manifest
+   of the core `otelcol` distribution at v0.163.1 (core otelcol manifest) includes all of them. At that version `tail_sampling`, the
+   `spanmetrics` connector and `k8sattributes` are not in it (the core manifest lists only the `forward`
+   connector). Read the manifest of the distribution and version you deploy; each component README also shows
+   which distributions include it (component README).
 2. **Using a contrib component on the core image is a startup crash, not a YAML error**, so the config looks fine
    to a reader and to a linter (otelcol-doctor).
-3. **The fix is the contrib image or a custom build with the OpenTelemetry Collector Builder** (otelcol-doctor).
+3. **The fix is the contrib image or a custom build with the OpenTelemetry Collector Builder** (otelcol-doctor;
+   the distributions page names `ocb` as the builder tool).
    When a config uses a contrib-only component, say which image or build it needs.
 
 ## 1.3 Connectors
@@ -57,8 +60,8 @@ service:
 
 ## 1.4 Validate, and then review
 1. **Run the Collector's own validator before declaring a config done**: `otelcol validate --config=config.yaml`,
-   or `otelcol-contrib validate` for the contrib build. It loads and type-checks the whole config without starting
-   it (otelcol-doctor). If the binary is not available, say so rather than claiming the config was validated.
+   or `otelcol-contrib validate` for the contrib build (OTel configuration page documents the `validate` command; otelcol-doctor says it
+   loads and type-checks the whole config without starting it). If the binary is not available, say so rather than claiming the config was validated.
 2. **A config that parses is not reviewed** (o11y-dev). It can still have a memory limit above the pod's, stateful
    processors with no sticky routing, a queue on an unsafe filesystem and contradictory rollout settings. Review
    memory limits, replica strategy, routing, metric temporality state, queue storage medium and the disruption and
