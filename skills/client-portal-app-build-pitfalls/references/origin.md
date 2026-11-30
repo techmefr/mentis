@@ -13,6 +13,8 @@
 | 2 | Medusa documentation, `www/apps/resources/app/commerce-modules/order/secure-order-retrieval/page.mdx` | MIT: same file | Order read by random id without sign-in for guests, list of orders requiring authentication |
 | 3 | OpenID Connect Core 1.0 (OpenID Foundation), section 5.7 "Claim Stability and Uniqueness" (`openid.net/specs/openid-connect-core-1_0.html`) | Specification text, read for facts only and restated; no sentence copied | Issuer plus subject as the only stable identifier, email reuse and change |
 | 4 | Stripe documentation, page "Provide a customer portal to your customers" (`docs.stripe.com/customer-management`) | Vendor documentation, no open licence stated: facts only, rewritten | Ephemeral portal sessions |
+| 5 | Laravel documentation (`laravel/docs`, branch 11.x): `eloquent.md` (global scopes), `urls.md` (signed URLs), `filesystem.md` (temporary URLs), `notifications.md` (queued notifications and `afterCommit`) | MIT: file `license.md` read 2026-10-21 | Scoping mechanism, expiring links, notification timing relative to commit |
+| 6 | SCIM core schema, RFC 7643 §4.1.1 (`rfc-editor.org/rfc/rfc7643`) | Specification text, facts only | The `active` boolean for a user's administrative status |
 
 Neighbouring blocks of this repository were read to avoid duplication: `skills/crm-app-build-pitfalls` and
 `skills/helpdesk-ticketing-app-build-pitfalls` (shape and depth; the helpdesk block covers the staff side of
@@ -50,3 +52,7 @@ others instead of repeating them.
 ## Related blocks
 `skills/crm-app-build-pitfalls`, `skills/helpdesk-ticketing-app-build-pitfalls`, `skills/document-file-management-pitfalls`,
 `skills/laravel-tenant-context-by-default`, `skills/laravel-no-cascade-delete`, `business/data-protection`.
+
+## Source and verification pass 2026-10-21
+Block-level tally: 11 credited facts checked, 11 matched, 1 reworded (Stripe session timing now says five minutes and the hour after the most recent activity, as the page does), 0 contradicted, 4 newly sourced (global scope, temporary URLs on private storage, notification after commit, SCIM `active`), 0 unsourced points removed. Fetches with factual content: 10 (three Medusa pages, OpenID Connect Core, Stripe, four Laravel pages, RFC 7643). Still own guidance: everything listed under Not verified above; no permissive client-portal documentation exists.
+Independent verification 2026-10-21: 11 checked, 11 matched, 1 corrected, 0 unverified (credits kept)

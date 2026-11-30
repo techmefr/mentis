@@ -1,7 +1,7 @@
 # client-portal-app-build-pitfalls §1 — Model and pitfalls
 
 > Part 1 of `skills/client-portal-app-build-pitfalls`. Read it when a schema or an access rule is designed.
-> Mostly craft knowledge; points 1, 3, 4 and 5 carry facts from an open-source commerce framework's documentation (MIT), the OpenID Connect core specification and a payment platform's portal page, read 2026-10-20 and restated in our words (`references/origin.md`, sources 1 to 4). Everything not marked as sourced is our own guidance. Each point gives the symptom, the check and the fix. Not legal advice.
+> Mostly craft knowledge; points 1, 3, 4 and 5 carry facts from an open-source commerce framework's documentation (MIT), the OpenID Connect core specification, a payment platform's portal page and the Laravel documentation (MIT), restated in our words and re-opened on 2026-10-21 (`references/origin.md`, sources 1 to 5). Everything not marked as sourced is our own guidance. Each point gives the symptom, the check and the fix. Not legal advice.
 
 1. **An invitation is a short-lived, single-use, address-bound token.** Symptom: a forwarded invitation lets a
    stranger claim the account, or an old link still works after the user was re-invited. Check: use the link
@@ -23,7 +23,7 @@
    export, API, websocket channel. Fix: one scoping function (organisation id from the session, never from the
    request) used by every read and write path (see `skills/laravel-scope-dont-check-after-fetch` and
    `skills/laravel-tenant-context-by-default`), the organisation id on every table including join tables and
-   files, the same boundary in the search index and in file storage paths, and a test per path. Answer a
+   files, the same boundary in the search index and in file storage paths, and a test per path. The Eloquent documentation describes a global scope as a constraint added to every query of a model, which is the mechanism for the scoping function (source 5). Answer a
    forbidden record with the same response as a missing one so ids cannot be probed. The reference framework shows the other side of the trade-off: it lets a guest read an order by its random id with no sign-in, so that the confirmation page works, treating the id as the credential, while listing a customer's orders requires authentication (source 2). That is acceptable only for a flow with no accounts; a portal of invited clients should authenticate every read.
 4. **Authentication fits clients, not staff.** Symptom: shared client logins, password resets that reveal whether
    an address exists, or clients locked out with no recovery. Fix: one login per person, sign-in methods chosen
@@ -36,9 +36,9 @@
    after the client viewed or approved it, a public link is forwarded, or a file is reachable by guessing its
    storage path. Fix: a document record with versions (each immutable: file, checksum, uploader, time), a
    current-version pointer, a visibility field (internal, shared with client), storage that is private with
-   downloads through an authorised, expiring link issued after the scope check (see `skills/file-upload-ui-pitfalls`
+   downloads through an authorised, expiring link issued after the scope check (Laravel's storage layer creates temporary URLs for files on its local and S3 disks, and its signed URLs reject a link whose expiry has passed, source 5) (see `skills/file-upload-ui-pitfalls`
    for the upload side and `skills/document-file-management-pitfalls` for the internal side), file type and size
-   checks and malware scanning on upload from clients, and a record of who viewed or downloaded which version. A payment platform's hosted portal page gives the same short-lived-link idea: its portal sessions are temporary, a new session expires after a few minutes if unused and, once used, ends after an hour of inactivity (source 4).
+   checks and malware scanning on upload from clients, and a record of who viewed or downloaded which version. A payment platform's hosted portal page gives the same short-lived-link idea: its portal sessions are temporary: a new session expires after five minutes, and one that was used expires within the hour that follows the most recent activity (source 4).
    Check: upload, share, replace, then confirm the earlier version and any approval on it are unchanged.
 6. **Folders and shares inherit one rule.** Symptom: a sub-folder is shared more widely than its parent, or
    moving a document exposes it. Fix: access is decided by the organisation and the document's visibility, not

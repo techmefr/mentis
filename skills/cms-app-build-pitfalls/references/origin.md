@@ -9,9 +9,10 @@
 
 | # | Source | Licence | What it gave |
 |---|---|---|---|
-| 1 | Payload documentation (`payloadcms/payload`, commit `582c25b`): `docs/versions/overview.mdx`, `docs/versions/drafts.mdx`, `docs/versions/autosave.mdx`, `docs/admin/locked-documents.mdx`, `docs/live-preview/overview.mdx` | MIT: file `LICENSE.md` read | Status field with three admin states, draft saves without required checks, unpublish as status change, scheduled publish needing a job worker, document lock with take-over and expiry, versions in a separate collection with author and a per-entry cap, draft reads returning the newest version, live preview in a frame |
+| 1 | Payload documentation (`payloadcms/payload`, commit `582c25b`): `docs/versions/overview.mdx`, `docs/versions/drafts.mdx`, `docs/versions/autosave.mdx`, `docs/admin/locked-documents.mdx`, `docs/live-preview/overview.mdx`, `docs/configuration/localization.mdx`, `docs/upload/overview.mdx` | MIT: file `LICENSE.md` read | Status field with three admin states, draft saves without required checks, unpublish as status change, scheduled publish needing a job worker, document lock with take-over and expiry, versions in a separate collection with author and a per-entry cap, draft reads returning the newest version, live preview in a frame, localised-field conversion losing data, per-locale status, fallback, sizes from the retained original, focal point, restricted file types |
 | 2 | RFC 9110 (IETF), section 15.4 redirection, read through a page fetch of the document | IETF RFC text, read for facts only and restated; no sentence copied | 301 and 308 as permanent moves, method change allowed on 301 and kept on 308, clients to detect redirect cycles |
 | 3 | RFC 9111 (IETF), section 5.2.2.5 no-store | IETF RFC text, read for facts only and restated; no sentence copied | no-store meaning and its stated limit as a privacy mechanism |
+| 4 | Google Search Central, "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications" (`developers.google.com/search/docs/crawling-indexing/robots-meta-tag`) | Google developer documentation, licence page read 2026-10-21: Creative Commons Attribution 4.0 | X-Robots-Tag accepts the same rules as the robots meta tag and is used for non-HTML resources |
 
 Neighbouring blocks were read to avoid duplication: `skills/rich-text-editor-pitfalls`, `skills/astro-images-templates-pitfalls`
 (building a site, not the CMS), `skills/admin-back-office-pitfalls`, `skills/document-file-management-pitfalls`,
@@ -45,3 +46,7 @@ no block that covers building a CMS, so a new block was justified.
 ## Related blocks
 `skills/rich-text-editor-pitfalls`, `skills/admin-back-office-pitfalls`, `skills/document-file-management-pitfalls`,
 `skills/laravel-no-cascade-delete`, `skills/crm-app-build-pitfalls`.
+
+## Source and verification pass 2026-10-21
+Block-level tally: 18 credited facts checked (status field, three admin states, draft save without required checks, unpublish as status change, scheduled publish needing a job worker, document lock with view and take-over and expiry and per-collection switch-off, separate versions collection, per-entry cap, draft read returning the newest version, live preview frame and postMessage, 301/308 semantics, POST-to-GET on 301, cycle detection, no-store meaning, no-store privacy limit), 18 matched, 0 corrected, 5 newly sourced (localised-field conversion, per-locale status, fallback, upload derivatives and focal point and restricted types, X-Robots-Tag), 0 removed. Fetches with factual content: 9 (five Payload pages at the pinned commit plus localization and upload, RFC 9110, RFC 9111, Google robots page). Still own guidance: everything under Not verified above (the chain check on redirects stays our own).
+Independent verification 2026-10-21: 18 checked, 18 matched, 0 corrected, 0 unverified

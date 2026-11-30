@@ -1,14 +1,14 @@
 # cms-app-build-pitfalls §1 — Minimal model and its pitfalls
 
 > Part 1 of `skills/cms-app-build-pitfalls`. Read it when a schema or a write path is designed. Mostly craft knowledge;
-> points 2, 4, 5 and 6 carry facts from the Payload documentation (MIT), read 2026-10-20 and restated in our words (`references/origin.md`, source 1); point 8 carries HTTP redirect facts from RFC 9110 (source 2). Everything not marked as sourced is our own guidance. Each point gives the symptom, the check and the fix.
+> points 1, 2, 4, 5, 6, 7 and 9 carry facts from the Payload documentation (MIT), read 2026-10-20 and re-opened 2026-10-21 and restated in our words (`references/origin.md`, source 1); point 8 carries HTTP redirect facts from RFC 9110 (source 2). Everything not marked as sourced is our own guidance. Each point gives the symptom, the check and the fix.
 
 1. **Content model changes are migrations, in three steps.** Symptom: an editor-facing "delete field" or "change
    type" on a content type with entries wipes data or makes old entries fail validation and break the site.
    Check: create entries, change the type, load an old entry and the delivery API. Fix: expand (add the new
    field, optional), migrate (a job converts or fills existing entries, reported with counts and errors), then
    contract (remove the old field only when nothing reads it, after a delay and a backup). Never change a field
-   type in place; add a new field. Treat required-ness added later as a backfill task, not an instant rule.
+   type in place; add a new field. Treat required-ness added later as a backfill task, not an instant rule. The Payload documentation gives a concrete case: converting an existing field to or from the localised form changes its stored shape, so the existing data of that field is lost unless a migration is written first (source 1).
 2. **Draft, published and archived are separate states of one entry.** Symptom: an editor fixes a sentence
    and the live page changes mid-edit, or an unfinished paragraph goes live. Fix: the published version is
    an immutable snapshot; editing happens on a draft; publish copies the draft to the live pointer in one
@@ -38,7 +38,7 @@
    megapixels are served to phones. Fix: store the original once, generate derivatives (sizes, formats) on
    demand or by a job, reference assets by id from fields, track usage so deletion warns or blocks, store alt
    text and focal point on the asset with a per-entry override, validate type by content, strip risky metadata
-   per policy, and serve from storage that cannot execute files. See `skills/file-upload-ui-pitfalls`,
+   per policy, and serve from storage that cannot execute files. The Payload documentation generates its configured sizes from the retained original, lets a focal point steer how those sizes are framed, refuses a list of risky file types unless the collection opts out, and says a MIME restriction applies to the file picker (source 1), so keep the content check on the server as above. See `skills/file-upload-ui-pitfalls`,
    `skills/document-file-management-pitfalls`.
 8. **Slugs are unique, editable and redirected.** Symptom: a title change moves the URL and every inbound link
    404s, or two entries share a slug. Fix: a slug unique within its scope (type, locale, parent), generated
@@ -48,7 +48,7 @@
    original, the fallback shows the wrong language silently, or changing the source leaves translations marked
    current. Fix: a translation group id linking the variants, a status per locale (missing, draft, published,
    out of date), a source revision recorded on each translation so staleness is computed, a documented fallback
-   order, locale-aware slugs, and language tags on delivered content. Decide per field whether it is localised
+   order, locale-aware slugs, (the Payload documentation tracks publication status per locale when drafts and localised fields are both on, and its fallback applies per field when a value is missing for the requested locale, source 1), and language tags on delivered content. Decide per field whether it is localised
    (a price is often not). See `skills/i18n-catalog-workflow-pitfalls`.
 10. **Archive, never cascade.** Deleting a content type, a taxonomy term or a user must not delete entries or
     revisions: reassign or archive, keep authorship as a record that survives a user's removal, and handle a

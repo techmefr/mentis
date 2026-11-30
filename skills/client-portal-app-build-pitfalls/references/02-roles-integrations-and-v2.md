@@ -1,7 +1,7 @@
 # client-portal-app-build-pitfalls §2 — Roles, notifications, integrations and v2
 
 > Part 2 of `skills/client-portal-app-build-pitfalls`. Read it when permissions, notifications, an integration or
-> the first release are planned. Mostly craft knowledge; point 5 carries a fact from the OpenID Connect core specification in `references/origin.md` (source 3), read 2026-10-20. Everything not marked as sourced is our own guidance. Not legal advice.
+> the first release are planned. Mostly craft knowledge; point 3 and point 5 and the Laravel notes carry facts from sources 3, 5 and 6 in `references/origin.md`, read 2026-10-20 and 2026-10-21. Everything not marked as sourced is our own guidance. Not legal advice.
 
 1. **Roles are abilities inside a client organisation.** Typical shape: client admin (invites and removes users,
    sees everything of the organisation), client member (works with documents and messages), client viewer
@@ -18,7 +18,7 @@
    an attachment name that is itself confidential, or a forwarded email gives the content to a third party.
    Fix: the email says that something new exists for the client with a link that requires sign-in, never the
    message body or the document; per-user preferences with a digest option; no sensitive data in push or SMS;
-   sent after the transaction commits, once per event (see `skills/in-app-notifications-pitfalls` and
+   sent after the transaction commits (a queued Laravel notification can run before the surrounding transaction commits unless it is marked to wait, source 5), once per event (see `skills/in-app-notifications-pitfalls` and
    `skills/laravel-mail-via-notifications`). Inbound reply-by-email is a convenience with its own risk: accept
    it only from the verified address of a participant and strip quoted history.
 4. **Integrations map external ids, never open the isolation.** Billing, accounting, storage or project tools
@@ -28,7 +28,7 @@
    `skills/unknown-payment-outcome-pitfalls`.
 5. **Single sign-on and provisioning are per client.** A larger client may bring its own identity provider:
    verify the issuer and subject, map groups to portal roles by a visible rule, handle a user removed at the
-   provider (deactivate here too), and keep a break-glass admin. The specification fact for the identity key is in §1 point 4 (source 3). Check the provider flow against the library's current documentation; the library's documentation was not read here.
+   provider (deactivate here too), and keep a break-glass admin. The specification fact for the identity key is in §1 point 4 (source 3). The SCIM user schema has a boolean `active` attribute for a user's administrative status, which is the usual way a provider tells a service that a user was switched off (source 6). Check the provider flow against the library's current documentation; the library's documentation was not read here.
 6. **Imports and exports follow the same scope and are logged.** Bulk client or user creation is staged,
    previewed and idempotent (see `skills/csv-xlsx-import-export-pitfalls`); sending many invitations at once is
    rate-limited and reviewed. A client exporting their own data gets the same scope as the screens, an async job

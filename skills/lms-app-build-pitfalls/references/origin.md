@@ -10,6 +10,9 @@
 | # | Source | Licence | What it gave |
 |---|---|---|---|
 | 1 | xAPI specification (`adlnet/xAPI-Spec`, commit `ca782a1`): `xAPI-Data.md` (statement immutability, voiding, registration, timestamp and stored) and `xAPI-Communication.md` (writing a statement with an id already stored) | Apache-2.0: file `LICENSE` read | Immutable learning records, voiding instead of deleting, registration as attempt or session, occurred time versus stored time, conflict on a changed duplicate id |
+| 2 | cmi5 specification (`AICC/CMI-5_Spec_Current`, branch `quartz`, commit `0ff5b30`): `cmi5_spec.md` (moveOn values, completed and passed obligations, fetch URL) | Apache-2.0: file `LICENSE` read 2026-10-21 | moveOn values, at most one completed and one passed per registration, one-time fetch URL and session-limited token |
+| 3 | W3C Verifiable Credentials Data Model 2.0 (`w3.org/TR/vc-data-model-2.0`), credential status and validity period | W3C document licence (notice page read 2026-10-21), facts only | Status entry for suspension and revocation, start and end of validity |
+| 4 | RFC 9557 (IETF), introduction and section on time zone information (`rfc-editor.org/rfc/rfc9557`) | IETF RFC text, facts only | Attaching a zone name to a timestamp; a fixed instant does not follow later zone rule changes |
 
 Neighbouring blocks were read to avoid duplication: `skills/training-objectives-and-formative-assessment-pitfalls`
 and `skills/learning-mode-exercise-pitfalls` (designing and checking learning, not building the platform),
@@ -43,3 +46,7 @@ a new block was justified.
 ## Related blocks
 `skills/training-objectives-and-formative-assessment-pitfalls`, `business/learning-development`,
 `business/data-protection`, `skills/laravel-no-cascade-delete`, `skills/laravel-recognise-state-machine-or-pipeline`.
+
+## Source and verification pass 2026-10-21
+Block-level tally: 8 credited facts checked (immutability, voiding, a voiding statement cannot be voided, restoring means a new statement, registration as attempt or session, occurred versus stored time, duplicate id never modifies the stored statement, compare and conflict on a changed duplicate), 8 matched, 0 corrected, 3 newly sourced (completion rule values, certificate status and validity, zone beside instant) plus one launch fact in §2 point 3, 0 removed. Fetches with factual content: 8 (xAPI Data, xAPI Communication, cmi5 spec twice, both licence files, W3C VC, RFC 9557). Still own guidance: everything listed under Not verified above; SCORM and learning-tool launch protocols remain unread.
+Independent verification 2026-10-21: 8 checked, 8 matched, 0 corrected, 0 unverified

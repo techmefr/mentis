@@ -1,14 +1,14 @@
 # reporting-analytics-app-build-pitfalls §1 — Minimal model and its pitfalls
 
 > Part 1 of `skills/reporting-analytics-app-build-pitfalls`. Read it when a schema or a metric is designed.
-> Craft knowledge; no fact in this part was matched to a source (`references/origin.md` lists what was read for part 2). Each point gives the symptom, the check and the fix.
+> Mostly craft knowledge; points 1, 3, 7, 8 and 9 carry facts from the dbt and PostgreSQL documentation read 2026-10-21 (`references/origin.md`, sources 2 and 3). Each point gives the symptom, the check and the fix.
 
 1. **A metric is defined once, in a governed place.** Symptom: "active customers" is 1,204 on the home
    dashboard and 1,187 in the report, because each carries its own query and its own idea of active. Check:
    find every place a headline figure is computed. Fix: a metric record (name, one-sentence definition, source,
    expression, grain, time field, default filters, owner, version, status) referenced by charts, reports,
    exports and schedules; a change creates a new version and says what it does to history. Reports store the
-   metric id and version, never a pasted expression.
+   metric id and version, never a pasted expression. The dbt semantic-layer documentation follows the same shape: a metric is declared once with a name and an optional filter, and charts query it by name (source 2).
 2. **Minimal model.** Data source (a table, view or dataset with a schema and an owner), metric, dimension (a
    field you can group or filter by, with a type and allowed values), report (a saved query over metrics and
    dimensions with filters, grouping, sort and a time range), visualisation setting (separate from the query),
