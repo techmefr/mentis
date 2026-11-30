@@ -14,7 +14,8 @@ Cookies, antiforgery tokens and temporary data are protected with a key ring the
 3. **An explicit key persistence location deregisters the default encryption at rest.** Keys are then not
    encrypted unless you configure a key encryption mechanism (for example a certificate).
 4. **Never delete a key from the ring to "reset" it.** Data protected by that key becomes permanently
-   undecipherable, and there is no emergency override.
+   inaccessible. The documentation recommends not deleting keys at all; the accumulated small keys cost
+   little.
 
 ## 2.2 Antiforgery
 1. **A failed antiforgery check returns 400.** Check the key ring (§2.1) before suspecting the form.

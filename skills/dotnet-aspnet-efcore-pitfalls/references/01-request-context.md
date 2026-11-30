@@ -17,7 +17,7 @@ thread, gives unpredictable results. These rules follow the ASP.NET Core HttpCon
 1. **`HttpContext` is not thread safe.** Accessing it from several threads can cause exceptions and data
    corruption; copy the values first.
 2. **An app cannot modify headers after the response has started.** Writing to the body, or flushing it,
-   starts the response unless response buffering is on (it is off by default).
+   starts the response, as does `StartAsync`; `HasStarted` tells you whether it has.
 
 ## 1.3 Body IO
 1. **Request and response body IO should be asynchronous.** Kestrel's `AllowSynchronousIO` defaults to

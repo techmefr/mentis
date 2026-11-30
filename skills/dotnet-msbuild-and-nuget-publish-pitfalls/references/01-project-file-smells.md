@@ -15,7 +15,9 @@ a point is not in the catalogue it says "own guidance".
 
 ## 1.2 Conditions and paths
 1. **Quote both sides of `==` and `!=` with single quotes**: `'$(Configuration)' == 'Release'`. An unquoted side
-   that is empty or contains a space evaluates wrongly or throws a parse error.
+   that is empty or contains a space evaluates wrongly or throws a parse error. The MSBuild conditions page
+   requires quotes only for empty values and lets plain alphanumeric or boolean strings go unquoted, so the
+   blanket rule is the catalogue's safe habit, not a language requirement.
 2. **No absolute paths in project files.** Build them from `$(MSBuildThisFileDirectory)`,
    `$(MSBuildProjectDirectory)`, `$([MSBuild]::GetDirectoryNameOfFileAbove(...))` or
    `$([MSBuild]::NormalizePath(...))`, so the file works on another machine, in CI and on another system.
@@ -48,8 +50,9 @@ a point is not in the catalogue it says "own guidance".
 2. **A property block repeated in three or more project files belongs in `Directory.Build.props`** at the
    repository or source root (nullable, warnings as errors, implicit usings in the catalogue's example).
 3. **Different versions of one package across projects is version drift.** The catalogue's fix is Central
-   Package Management through `Directory.Packages.props`; its conversion procedure was not read for this block,
-   so follow the NuGet documentation for that step.
+   Package Management through `Directory.Packages.props`; its conversion procedure was not read for this block.
+   The NuGet documentation's own setup is a `Directory.Packages.props` at the repository root with
+   `ManagePackageVersionsCentrally` set to `true` and one `PackageVersion` entry per package.
 4. **A property set unconditionally in both the shared props file and a project is a silent last-write-wins.**
    Give the shared value a condition (`'$(OutputPath)' == ''`) so an override is deliberate.
 

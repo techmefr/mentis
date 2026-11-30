@@ -41,3 +41,17 @@ cache bloat, `nvarchar(max)` from missing length, the response `StreamWriter` fl
 
 ## Related blocks
 `dotnet-conventions` §2, §3, §4 and §6, `security-hardening`, `api-design`.
+
+## Source and verification pass 2026-10-21
+Source and verification pass 2026-10-21: 26 points checked, 19 confirmed, 7 corrected, 2 newly sourced, 2 unverified.
+Pages re-opened: HttpContext, Kestrel options, Data Protection overview, default settings and key encryption
+at rest, CORS, HTTPS enforcement, memory cache, HybridCache, IHttpClientFactory, System.Text.Json nullable
+annotations, EF Core tracking, applying migrations, efficient querying, split queries, simple logging,
+logging with extensions, EnsureCreated, connection resiliency (all CC-BY-4.0 Microsoft Learn pages).
+Corrections: the "unless response buffering is on" clause (not on the page); "no emergency override" for key
+deletion (page only recommends not deleting); the migration trade-off list (the current page speaks of
+bundles, scripts and a separate deployment identity); the pre-EF 9 concurrency warning (not on the page, now
+marked own reading); the `EnsureCreated` wording ("do not work well together"); the split-query MARS
+wording; the simple-logging default level (unconfirmed, marked). Newly sourced: `EnsureCreated` with
+migrations (EnsureCreated page), retry-on-failure buffering (connection resiliency page).
+Independent verification 2026-10-21: 26 checked, 19 matched, 7 corrected, 2 unverified

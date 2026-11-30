@@ -40,7 +40,8 @@ Source: the dotnet/skills MSBuild anti-pattern catalogue, entries on forking an 
 2. **Stop the referencing project's own `TargetFramework` from leaking into a single-targeting reference.** With
    the negotiation bypassed nothing prevents it, and the reference then builds under the wrong framework. Either
    pin the framework with `SetTargetFramework` (needed for a multi-targeting reference) or strip it with
-   `UndefineProperties="TargetFramework"`; use one or the other, not both.
+   `UndefineProperties="TargetFramework"`; use one or the other, not both. The `UndefineProperties` form was
+   not found on the MSBuild pages re-read on 2026-10-21: re-read before relying.
 
 ## 2.5 Checking
 The catalogue points to a separate skill that compares two evaluations of a project for a path-neutral

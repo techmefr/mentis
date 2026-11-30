@@ -40,3 +40,16 @@ Overlaps with `skills/dotnet-conventions` (2026-10-19); cross-referenced, not me
 
 ## Related blocks
 `dotnet-conventions`, `ci-workflow-hardening`, `dotnet-testcontainers-and-time-seam-pitfalls`.
+
+## Source and verification pass 2026-10-21
+Source and verification pass 2026-10-21: 34 points checked, 28 confirmed, 4 corrected, 3 newly sourced, 2 unverified.
+Re-read: dotnet/skills (MIT) msbuild-antipatterns, aot-compat and nuget-trusted-publishing skills with the
+publish workflow template; Microsoft Learn (CC-BY-4.0) pages on MSBuild conditions, property functions,
+Directory.Build.props, incremental builds, ProjectReference metadata, the MSBuild task, Central Package
+Management, PackageReference, nuget.org trusted publishing, trimming warnings and `dotnet nuget push`; GitHub
+documentation on re-running workflows. Corrections: unquoted-condition rule softened (quotes are required only
+for empty values); IL suppression "never" labelled the skill's strict stance against the official guidance;
+seven-day policy window (inactive after it, restartable); trusted publishing also documented for GitLab.
+Newly sourced: one-hour key lifetime, `--skip-duplicate`, same-commit replay on re-run. Unverified:
+`UndefineProperties` on a project reference, and the release-conflict advice for re-runs.
+Independent verification 2026-10-21: 34 checked, 28 matched, 4 corrected, 2 unverified

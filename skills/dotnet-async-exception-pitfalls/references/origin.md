@@ -34,3 +34,14 @@ scheduler advice, `Task.WhenAll` first-exception behaviour, `Parallel.ForEach` w
 ## Related blocks
 `dotnet-conventions` §1, §5 and §7, `dotnet-no-swallow-exceptions`, `dotnet-dispose-what-you-own`,
 `observability-instrumentation`.
+
+## Source and verification pass 2026-10-21
+Source and verification pass 2026-10-21: 36 points checked, 36 confirmed, 0 corrected, 0 newly sourced, 4 unverified.
+Pages re-opened: ErrorProne.NET rules ERP021, EPC12, EPC16, EPC17, EPC18, EPC19, EPC26, EPC31, EPC32, EPC37,
+EPC38 (MIT); Meziantou rules MA0009, MA0021, MA0022, MA0027, MA0039, MA0050, MA0054, MA0064, MA0066, MA0072,
+MA0085, MA0100, MA0129, MA0132, MA0147, MA0152, MA0158, MA0173, MA0227, MA0242 (MIT); vs-threading VSTHRD011
+(MIT); Math.Round, DateTimeOffset implicit operator, ProcessStartInfo.UseShellExecute, UserName and
+RedirectStandardOutput, regular expression best practices (CC-BY-4.0). Still unverified, all own guidance: log
+once per failure, no exception text in user responses, unsubscribe in `Dispose`, side-effect-free `GetOrAdd`
+factories.
+Independent verification 2026-10-21: 36 checked, 36 matched, 0 corrected, 4 unverified
