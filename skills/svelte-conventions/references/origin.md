@@ -62,3 +62,11 @@ detail behind `use:enhance` and `fail` values, and the attachments reference beh
 stamp.
 
 Independent verification 2026-10-21: 23 checked, 23 matched, 0 corrected, 0 unverified
+
+**Re-checked against the changelogs on 2026-12-10**, Svelte 5.57.1 to 5.60.2 and SvelteKit 3.0.0 to 3.5.2
+(`packages/svelte/CHANGELOG.md` and `packages/kit/CHANGELOG.md`, read in full for those ranges): no rule became
+wrong. Added in section 3: TypeScript 7.1+ is supported from Kit 3.5.0, and the origin check covers `text/ping`
+from 3.4.1. Unchanged and confirmed: await expressions are still behind the experimental option at 5.60. Seen and
+not turned into rules: `{@debug}` deprecated at 5.60.1 in favour of `$inspect`, `adapter.emulate` deprecated at
+Kit 3.2.1, remote function requests with the wrong method rejected from Kit 3.4.0. The documentation pages were
+not re-read; the verdict rests on the changelogs.

@@ -76,3 +76,10 @@ HTTP testing guide, the data-resolver and loading-strategies pages behind §4.9 
 behind §4.1, and the image-directive page behind §2.15; they keep their 2026-10-02 stamp.
 
 Independent verification 2026-10-21: 29 checked, 29 matched, 0 corrected, 0 unverified
+
+**Re-checked against the changelog on 2026-12-10, 22.2.2 to 22.3.3** (`CHANGELOG.md` of `angular/angular`): no rule
+became wrong, deprecated or renamed. Completed: §5.13 (ports in `allowedHosts` entries, 22.3.3). Seen and not
+turned into rules, all at 22.3.0: route resources became reactive with parallel dependent loading, route error
+boundaries (`withErrorBoundaries`, `errorComponent`), a `navigate` method on the router testing harness, and
+`HttpClient.query()`. Only changelog entries were read, not the documentation pages, so the developer-preview
+status of `@boundary` and the Signal Forms details stay as last verified.

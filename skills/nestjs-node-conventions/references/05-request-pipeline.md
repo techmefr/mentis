@@ -46,7 +46,8 @@
 ## Responses and streams
 11. **Serialise at the boundary, declaratively.** The class-based serialiser interceptor applies the entity's
     exclude and transform decorators (a password never leaves); the schema-based one validates and transforms the
-    response against a Standard Schema. Neither serialises a streamed file response.
+    response against a Standard Schema. Neither serialises a streamed file response; from 12.5 both serialise each object of a streamed
+    response that yields objects.
 12. **Stream large files, don't buffer them**: return the framework's streamable file wrapper from the
     handler. Validate uploads at the pipe with the file pipe and its validators (size and type; the type
     validator reads the content's magic number by default, not the client's declared type), and bound the size.

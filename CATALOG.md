@@ -834,7 +834,7 @@ closing this costs nothing that made this repo cheaper to load.
 | project-management | 10 / 14,536 | 2 / 17,002 | +2,466 | x0.85 |
 | bi, design, xefi | 16 / 17,306 | 4 / 34,051 | +16,745 | x0.51 |
 | global | 18 / 20,280 | 6 / 37,114 | +16,834 | x0.55 |
-| react | 36 / 9,302 | 1 / 20,806 | +11,504 | x0.45 |
+| react | 36 / 9,302 | 1 / 20,887 | +11,585 | x0.45 |
 
 Recomputed by `bin/measure_depth.py`, which is where the composition below lives; `bin/test_measure_depth.py`
 fails if this table stops matching what it measures. **Ratio** is theirs over ours on the same subject, so
@@ -866,7 +866,7 @@ nuxt: vue-nuxt-vuetify-conventions 27,810
 global: code-baseline 10,384, security-hardening 11,908, api-design 6,911, documentation-adr 2,977, observability-instrumentation 3,975, run-generated-tests 959
 project-management: product-ownership 10,118, spec 6,884
 design-patterns: design-patterns 11,717
-react: react-nextjs-conventions 20,806
+react: react-nextjs-conventions 20,887
 bi, design, xefi: data-analytics 4,724, interface-design 12,258, ux-writing 5,956, accessibility 11,113
 ```
 

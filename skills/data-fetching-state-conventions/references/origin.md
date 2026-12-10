@@ -60,3 +60,9 @@ major and the Pinia usage-outside-component page; give each pinned fact above a 
 (`skills/source-freshness` §3); stamp the date even when nothing changed.
 
 Independent verification 2026-10-21: 20 checked, 19 matched, 1 corrected, 0 unverified (the form-state advice credited to the Redux style guide in §1.5 and §3.1 is in the Redux FAQ, as a rule of thumb; TanStack Query facts compared with the 5.104 docs on main)
+
+**Re-checked on 2026-12-10**, TanStack Query 5.104.0 to 5.108.7 (GitHub releases) and Pinia 4.0.3 to 4.1.0
+(`packages/pinia/CHANGELOG.md`): one rule completed, §2.6, where a static query without data can now refetch
+(query-core 5.105.3). Nothing in the Pinia rules is affected. Seen and not turned into rules: `status` and
+`fetchStatus` removed from the filters of the is-fetching and is-mutating hooks (5.105.1, 5.105.2),
+`getNextPageParam` required by the types of the infinite-query prefetch (5.108.1), and `getStores()` in Pinia 4.1.0.

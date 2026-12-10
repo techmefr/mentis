@@ -64,7 +64,7 @@
     own cookie name; rename with `withXsrfConfiguration`; disabling it with `withNoXsrfProtection` needs a
     replacement named in the same change.
 13. **Server rendering validates the `Host` and forwarded headers against an allow-list.** Configure
-    `allowedHosts` explicitly, never `*` unless another layer validates the headers, and enable
+    `allowedHosts` explicitly (an entry may carry a port from 22.3.3), never `*` unless another layer validates the headers, and enable
     `trustProxyHeaders` only behind a proxy that overwrites them.
 14. **Keep Angular current and unmodified.** Security fixes ship in releases; a private fork falls behind them.
 

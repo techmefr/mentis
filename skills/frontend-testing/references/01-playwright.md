@@ -1,8 +1,8 @@
-# frontend-testing §1 — End-to-end tests with Playwright (v1.63)
+# frontend-testing §1 — End-to-end tests with Playwright (v1.65)
 
 > Reference of `skills/frontend-testing`, step 4. Read it when the project's end-to-end runner is Playwright
 > Test, or when one is being set up. The layer doctrine (which defect belongs to which layer) stays in
-> `SKILL.md` and is tool-free; this file is the one place where a tool is named, pinned to **Playwright 1.63**
+> `SKILL.md` and is tool-free; this file is the one place where a tool is named, pinned to **Playwright 1.65** (re-checked 2026-12-10 from the 1.64 and 1.65 release notes)
 > (documentation read 2026-10-02). Another runner translates the intent of each rule.
 
 ## Finding and acting
@@ -15,7 +15,8 @@
    it. A locator that matches several elements fails in strict mode when acted on; do not silence it with
    `.first()` unless "any of them" is the intent.
 3. **Do not wait by time; do not check by hand.** Actions wait for the element to be visible, stable (not
-   animating), able to receive the event (not covered) and enabled, and `fill` also for editable. Assertions
+   animating), able to receive the event (not covered), enabled and, from 1.65, not `inert` (an action on an
+   inert element now times out), and `fill` also for editable. Assertions
    on a locator (`toBeVisible`, `toHaveText`, `toHaveURL`) retry until a timeout (5 s by default, test
    timeout 30 s). A one-shot read such as `expect(await locator.isVisible()).toBe(true)` does not wait at all
    and is a flake. For a value that is not a locator, `expect.poll` retries a function.

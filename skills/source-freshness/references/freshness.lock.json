@@ -1,31 +1,31 @@
 {
   "@angular/core": {
-    "version": "22.2.1",
-    "generatedAt": "2026-10-02"
+    "version": "22.3.3",
+    "generatedAt": "2026-12-10"
   },
   "@nestjs/core": {
-    "version": "12.1.2",
-    "generatedAt": "2026-10-02"
+    "version": "12.6.3",
+    "generatedAt": "2026-12-10"
   },
   "@playwright/test": {
-    "version": "1.63.0",
-    "generatedAt": "2026-10-02"
+    "version": "1.65.2",
+    "generatedAt": "2026-12-10"
   },
   "@sveltejs/kit": {
-    "version": "3.0.0",
-    "generatedAt": "2026-10-02"
+    "version": "3.5.2",
+    "generatedAt": "2026-12-10"
   },
   "@tanstack/react-query": {
-    "version": "5.104.0",
-    "generatedAt": "2026-10-02"
+    "version": "5.108.7",
+    "generatedAt": "2026-12-10"
   },
   "alpinejs": {
     "version": "3.17.4",
     "generatedAt": "2026-10-02"
   },
   "astro": {
-    "version": "7.3.5",
-    "generatedAt": "2026-10-02"
+    "version": "7.5.0",
+    "generatedAt": "2026-12-10"
   },
   "htmx.org": {
     "version": "2.0.11",
@@ -36,28 +36,28 @@
     "generatedAt": "2026-10-02"
   },
   "next": {
-    "version": "16.3.8",
-    "generatedAt": "2026-10-02"
+    "version": "16.5.1",
+    "generatedAt": "2026-12-10"
   },
   "pinia": {
-    "version": "4.0.3",
-    "generatedAt": "2026-10-02"
+    "version": "4.1.0",
+    "generatedAt": "2026-12-10"
   },
   "solid-js": {
     "version": "2.0.5",
     "generatedAt": "2026-12-10"
   },
   "svelte": {
-    "version": "5.57.1",
-    "generatedAt": "2026-10-02"
+    "version": "5.60.2",
+    "generatedAt": "2026-12-10"
   },
   "tailwindcss": {
     "version": "4.3.3",
     "generatedAt": "2026-10-02"
   },
   "vite": {
-    "version": "8.3.2",
-    "generatedAt": "2026-10-02"
+    "version": "8.4.2",
+    "generatedAt": "2026-12-10"
   },
   "vue": {
     "version": "3.5.43",

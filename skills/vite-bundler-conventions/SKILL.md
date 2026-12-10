@@ -43,7 +43,8 @@ a build script is written or modified, during `code` (6) or `ship` (9).
 2. **`server.allowedHosts: true` and `server.cors: true` are findings.** They let any website reach the dev
    server through DNS rebinding or cross-origin requests and download source code. List the hosts and origins
    explicitly (a leading dot allows the domain and its subdomains).
-3. **Leave `server.fs.strict` on** (the default) and widen `server.fs.allow` only for known directories, as
+3. **Leave `server.fs.strict` on** (the default; from 8.4 the value `'extended'` also applies the check to
+   modules loaded by plugins) and widen `server.fs.allow` only for known directories, as
    setting it disables workspace-root detection. The default deny list protects `.env*`, key and certificate
    files; the public directory is **not** filtered, so nothing sensitive goes in `public/`.
 4. **A dev server on a shared or remote machine is a service**: treat it like any other exposed port
@@ -153,3 +154,8 @@ DNS-rebinding versus cross-origin split in point 2.2, the bundle-size effect of 
 beyond `plugin-transform`, and the `vite-env.d.ts` file location advice (the page puts it in `src`).
 
 Independent verification 2026-10-21: 22 checked, 22 matched, 0 corrected, 0 unverified
+
+**Re-checked against the changelog on 2026-12-10, 8.3.2 to 8.4.2** (`packages/vite/CHANGELOG.md` and the server
+options page at the 8.4.2 tag): no rule here became wrong. Added: the `'extended'` value of `server.fs.strict`
+(8.4.0). The deprecations of 8.4.0 (`css.devSourcemap`, the runner config loader, `optimizeDeps.rollupOptions`)
+touch no rule of this block. The beta notes and the bundled Rolldown and Oxc changelogs were not read.
