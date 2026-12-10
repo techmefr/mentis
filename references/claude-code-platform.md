@@ -3,7 +3,7 @@
 > What Claude Code itself provides, as of the stamp below, so that no block in this repo
 > reimplements it and no block declares a guarantee the platform would have enforced.
 >
-> **Verified 2026-11-16** against the official documentation at `code.claude.com/docs`
+> **Verified 2026-12-10** against the official documentation at `code.claude.com/docs`
 > (the `docs.claude.com/en/docs/claude-code/*` paths now redirect there). Expiry: this is a
 > version-pinned corpus and the platform ships weekly — treat anything here as unverified past
 > 2027-02-16 and refresh per `skills/source-freshness` §3 before relying on a field name.
@@ -36,7 +36,7 @@ model ID: the alias degrades to whatever that provider has, a hardcoded ID fails
 
 **Effort levels** are `low`, `medium`, `high`, `xhigh`, `max`, available on Fable 5.x, Opus 5.5,
 Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 and Opus 4.7; Opus 4.6 and Sonnet 4.6 have no `xhigh`. **A session** defaults to
-`medium` on the 5.5 models, `high` on Opus 5, Sonnet 5 and Opus 4.8, `xhigh` on Opus 4.7. **A subagent with no `effort:` inherits the session's level** — it
+`medium` on the 5.5 models, `high` on Opus 5, Sonnet 5 and Opus 4.8, `xhigh` on Opus 4.7. **A subagent with no `effort:` on the session's model inherits the session's level** (one pinned to a different model does not, and `CLAUDE_CODE_EFFORT_LEVEL` or `CLAUDE_CODE_SUBAGENT_EFFORT` set the level when present) — it
 does not default to `high` independently, which is the distinction that decides how this repo should
 use the field, and which the first version of this section got wrong. [Re-verified 2026-09-07
 against code.claude.com/docs/en/sub-agents: "Effort level when this subagent is active. Overrides
@@ -93,9 +93,9 @@ outside Claude Code; the rest break an upload to claude.ai. That matters for rul
 and that is a deliberate choice to record rather than discover.
 
 Skill precedence: enterprise, then personal (`~/.claude/skills/`), then project
-(`.claude/skills/`), then plugin and nested, then bundled. A skill at any level overrides a bundled
-skill of the same name. Plugin skills are namespaced `plugin:skill`, which is why nothing here
-collides with an installed catalogue.
+(`.claude/skills/`), then bundled. A skill at any level overrides a bundled skill of the same
+name. Plugin skills have no rank in that order: they are namespaced `plugin:skill`, which is why
+nothing here collides with an installed catalogue.
 
 ## 3. Agent frontmatter
 
@@ -116,6 +116,8 @@ enforced one:
 | `background` | `true` keeps it in the background even when the caller wants the result inline |
 | `mcpServers`, `hooks` | per-agent wiring; both ignored for plugin-scoped agents |
 | `color`, `initialPrompt`, `experimental.cacheTtl` | display, `--agent` entry prompt, 5m/1h prompt cache |
+| `omitClaudeMd` | `true` starts the agent without the project's `CLAUDE.md` |
+| `autoCompactWindow` | context size, 100000 or more, at which the agent compacts (v2.1.296+) |
 
 Four of these change how this repo should be written, not just what it can say:
 
