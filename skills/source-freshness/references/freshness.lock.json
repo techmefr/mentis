@@ -39,6 +39,10 @@
     "version": "16.5.1",
     "generatedAt": "2026-12-10"
   },
+  "nuxt": {
+    "version": "4.7.1",
+    "generatedAt": "2026-12-10"
+  },
   "pinia": {
     "version": "4.1.0",
     "generatedAt": "2026-12-10"
@@ -62,5 +66,9 @@
   "vue": {
     "version": "3.5.43",
     "generatedAt": "2026-10-02"
+  },
+  "vuetify": {
+    "version": "4.4.0",
+    "generatedAt": "2026-12-10"
   }
 }

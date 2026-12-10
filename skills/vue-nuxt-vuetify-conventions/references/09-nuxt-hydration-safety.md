@@ -50,7 +50,9 @@
 8. **Client-side error handling has its own toolkit, distinct from the server-side `createError()` in
    §11.10**: `error.vue` at the app root replaces the page for a fatal/unhandled error;
    `NuxtErrorBoundary` wraps a section of the tree so one widget failing doesn't take down the whole page
-   (a dashboard with independent cards is the textbook case); `useError()` reads the current global error
+   (a dashboard with independent cards is the textbook case; from 4.7 it also catches during server rendering
+   under the experimental `ssrErrorBoundary` option, and its error slot has its own `clearBoundaryError`, which
+   the global `clearError` does not replace); `useError()` reads the current global error
    reactively; `showError()`/`clearError()` set/clear it programmatically; `onErrorCaptured` (component
    tree) and the `vue:error` hook (anything that reaches the top) are the two places to intercept before
    Nuxt's default handling takes over. A `useFetch`/`useAsyncData` call that never reads its `error`
@@ -117,7 +119,8 @@
     rendering applies to the whole route, not just a widget — reach for it when the page depends on
     something genuinely unavailable server-side (a browser-only SDK, a device API), not as a shortcut past a
     mismatch that a narrower `<ClientOnly>` or a mounted-guard would fix locally.
-21. **Nuxt DevTools' payload/state panels show what actually serialised, which is the fastest way to check
+21. **Nuxt DevTools' payload/state panels (from 4.7 a separate dev dependency, `@nuxt/devtools`, no longer
+    installed with Nuxt) show what actually serialised, which is the fastest way to check
     point 11 and point 15 without grepping the HTML by hand.** A field the template never binds but that
     still shows up in the payload panel is the over-selection point 11 warns about, caught before a review
     rather than after a security report.
@@ -149,8 +152,7 @@
     the `idle` status are for. Pass the handler's abort signal on to the request, as the documentation's
     examples do, so that a cancellation can abort the underlying request. Calls that share a key may
     differ in `enabled`, but they still share one `data` (point 16). The `serialize` and `middleware` options
-    seen in the current documentation carry a later version badge (4.6) than the 4.5 stable line this block is
-    pinned to: do not use them until the installed version has them.
+    are stable from 4.6: check the installed version before using them on an older line.
 26. **Awaiting a lazy fetch does not wait for it on a client navigation.** `await useLazyFetch(...)` or
     `await useFetch(..., { lazy: true })` still blocks the server render, but on the client the await resolves
     at once with `data` at its default, so the template must handle `status` (idle, pending, success, error).
