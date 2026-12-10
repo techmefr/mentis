@@ -88,7 +88,9 @@
     client-only, plus its redirects and headers. A scattering of per-page overrides makes the rendering model
     unknowable; and the rules are verified against the production build, not the dev server. The Nuxt rendering page (read
     2026-10-20) says hybrid rendering through route rules is not available with static generation, and does not
-    say when the rules are applied, so the build-and-start timing stated earlier is unconfirmed.
+    say when the rules are applied, so the build-and-start timing stated earlier is unconfirmed. **Security,
+    4.7.0:** before that release a wildcard `cache`, `swr` or `isr` rule combined with a more specific page rule
+    could serve one user's payload to another (advisory GHSA-jxc9-w3j6-pwp2); upgrade, then purge the CDN.
 15. **`definePageMeta` takes static values only** (the hoisting and the static-only constraint are not
     stated on its Nuxt API page as read 2026-10-20, whose signature even lists reactive types for the layout
     option; test before relying on a computed value there; custom fields are typed by augmenting the page-meta

@@ -59,6 +59,12 @@
     ],
     "note": "pin read 2026-10-02"
   },
+  "nuxt": {
+    "blocks": [
+      "vue-nuxt-vuetify-conventions"
+    ],
+    "note": "Nuxt 4 pin, release notes read 2026-12-10"
+  },
   "pinia": {
     "blocks": [
       "data-fetching-state-conventions"
@@ -94,5 +100,11 @@
       "vue-nuxt-vuetify-conventions"
     ],
     "note": "pin read 2026-10-02"
+  },
+  "vuetify": {
+    "blocks": [
+      "vue-nuxt-vuetify-conventions"
+    ],
+    "note": "Vuetify 4 pin, release notes read 2026-12-10"
   }
 }

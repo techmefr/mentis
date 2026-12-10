@@ -355,3 +355,15 @@ the pages already credited above. The helper names in §14 exist on the current 
 major still has to be checked in a real project. Status unchanged, 🟡.
 
 Independent verification 2026-10-21: 32 checked, 31 matched, 1 corrected, 0 unverified (Vuetify rules were compared with the 4.3.0 documentation on master, Nuxt with the 4.6.2 docs; the pins above name the versions the text was written for)
+
+**Re-checked against the release notes on 2026-12-10**, Nuxt 4.6.0 to 4.7.1 (GitHub releases of `nuxt/nuxt`, and the
+documentation sources at the v4.7.1 tag) and Vuetify 4.3.0 to 4.4.0 (GitHub releases): no rule became wrong,
+deprecated or renamed. Completed: §9.25 (`serialize` and `middleware` are stable from 4.6, the refusal was stale),
+§9.21 (DevTools is a separate dependency from 4.7), §9.8 (server-side error boundary, `clearBoundaryError`), §15.14
+(the 4.7.0 security advisory on cached route rules). The Vuetify rules of §8 still hold. Seen and not turned into
+rules: the `nuxt/server` import source with schema-validated readers (4.6; the h3 auto-imports cited in §11 and
+§16 remain, and mixing the two is an error), validated `runtimeConfig` (4.7), template diagnostics on by default
+(4.7), `<NuxtClientFallback>` deprecated (4.7, not cited here), and sixteen Vuetify labs components promoted to core
+at 4.4.0, which widens the toolkit-first rule. Not read: the rendered documentation site, the 4.7 release post, the
+4.6.3 and 4.6.4 notes beyond a keyword scan, the Vuetify per-component pages and the Nuxt module for Vuetify.
+Nothing was run on 4.7.1 or 4.4.0. Both packages are now in the freshness lock, where they were missing.
