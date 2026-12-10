@@ -1107,7 +1107,7 @@ produced diff. If that ever fails, the two transports have drifted and every rea
 
 ## Maintaining this repo
 
-**Thirteen suites, 663 checks**, listed once in `bin/pre-push`:
+**Fourteen suites, 2,902 checks**, listed once in `bin/pre-push`:
 
 | Suite | Covers |
 |---|---|
