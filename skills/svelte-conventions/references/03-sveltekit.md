@@ -2,7 +2,8 @@
 
 > Section 3 of `skills/svelte-conventions`. Read it when a route, a `load`, an action, a hook, an environment
 > variable or a rendering option is touched. Pinned to **SvelteKit 3.0** (Node 22.17+, Svelte 5.57+,
-> TypeScript 6, Vite 8, per its migration guide); `Kit 3` marks what changed against 2.x.
+> TypeScript 6, or 7.1+ from Kit 3.5, Vite 8, per its migration guide and changelog); `Kit 3` marks what changed
+> against 2.x. Re-checked 2026-12-10 against the changelog up to 3.5.2.
 
 1. **A server has no per-user memory.** Servers are long-lived and shared: a module-level variable written by a
    request is read by the next user. Authenticate through cookies and persist to a database. Keep `load`
@@ -35,7 +36,7 @@
    `route`, `params` and `url` in `handle` describe the calling page, never the endpoint, so do not authorise
    from them.
 8. **CSRF protection is always on in Kit 3** for form submissions and remote functions: cross-origin mutating
-   requests are rejected, including those with no `Content-Type`. Allow a specific external origin with
+   requests are rejected, including those with no `Content-Type` and, from 3.4.1, hyperlink-auditing pings. Allow a specific external origin with
    `csrf.trustedOrigins` (replaces `csrf.checkOrigin`, removed in Kit 3), and set `paths.origin` to the
    public origin when the server cannot derive it behind a proxy (adapter-node derives it from the `host`
    header otherwise).

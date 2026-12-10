@@ -84,3 +84,13 @@ DTO needs `ValidationPipe({ transform: true })` globally, not just `whitelist`/`
 or `@IsInt()` on a query param never passes since Express hands it in as a string.
 
 Independent verification 2026-10-21: 12 checked, 12 matched, 0 corrected, 0 unverified. Open point on §6.5 hook order unchanged: the lifecycle page still describes module-by-module order, the migration guide says hooks are called by component hierarchy level
+
+**Re-checked against the release notes on 2026-12-10, v12.1.3 to v12.6.3** (the GitHub releases of `nestjs/nest`; no
+release page exists for v12.1.2): no rule became wrong. Completed: §5.11 (streamed object responses are serialised
+from 12.5) and §6.13 (a third HTTP adapter, `@nestjs/platform-node`, exists from 12.3). Seen and not turned into
+rules: at 12.2 the validation pipe stops echoing the target object in errors by default and rejects an array or a
+primitive sent for a validated class, a scoped global filter only applies to controller exceptions, a global
+enhancer that fails to instantiate stops startup, and a string file type matches to the end of the name; at 12.5
+transient providers with durable dependencies are built per request. The documentation site was not re-read.
+**Open point, outside the range:** the v12.0.0 notes say request-scoped WebSocket gateways are supported, which
+seems to conflict with §6.9 ("Gateways ... must not be request-scoped"); not resolved here.

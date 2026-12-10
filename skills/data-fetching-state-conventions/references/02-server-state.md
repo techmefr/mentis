@@ -27,7 +27,8 @@
    a refocused window or a reconnect triggers a background refetch; unused entries are discarded after five
    minutes; a failing query retries three times with backoff before showing an error. Choose `staleTime` for
    the data: seconds-to-minutes for a list; `Infinity` for data only an invalidation should refresh (an
-   invalidation still refetches it); `'static'` for data nothing should refetch, invalidation included. A balance,
+   invalidation still refetches it); `'static'` for data nothing should refetch, invalidation included (from 5.105.3 only once it holds data: a
+   static query with none still fetches after a reset, an invalidation or an explicit refetch). A balance,
    a stock level or a permission is not cached for minutes.
 7. **Do not retry what cannot succeed.** A 401, 403 or 404 retried three times is load without benefit; set
    `retry` per error class. In tests, turn retries off or an error case times out.

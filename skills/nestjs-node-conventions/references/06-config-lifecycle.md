@@ -51,7 +51,7 @@
     leaked handle is why a process does not exit.
 13. **A process that will not exit** usually has an open handle or a long-lived keep-alive connection. The
     HTTP adapter waits for in-flight responses; the force-close-connections application option ends the wait (from Nest 12.1 it covers the
-    Express and Fastify adapters; before that, Fastify takes its own server option on the adapter), mostly
+    Express and Fastify adapters; whether it covers the native Node adapter added in 12.3 was not checked; before that, Fastify takes its own server option on the adapter), mostly
     useful in watch mode; the documentation says most users do not need it. Reach for it after checking for
     unreleased handles, not instead.
 14. **Shutdown hooks add listeners.** With several application instances in one test process, Node warns about

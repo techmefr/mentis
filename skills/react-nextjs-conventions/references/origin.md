@@ -136,7 +136,7 @@ agent): it was read as data, summarised as a fact (the migration is driven by va
 followed. **Facts that move, with their pin (16.x):** the `default` cache profile values (stale 5 minutes,
 revalidate 15 minutes), the built-in profile names, the required second argument of `revalidateTag`, the
 `generateStaticParams` non-empty rule, the unsupported `dynamicParams`, the `instant` opt-out and partial
-prefetching (marked `[verify]` in §14: documented on the default branch, not confirmed in a release). **Not read,
+prefetching (marked `[verify]` in §14 until 2026-12-10: both confirmed in a release that day, see the last paragraph). **Not read,
 a stated gap:** the instant-navigation, ISR with Cache Components, authentication with Cache Components,
 offline-support and prefetching-optimisation guides, the `cacheHandlers` configuration, and the codemods. The
 server-action result contract and idempotency idea were not added in that pass: no primary source had been read for them; closed below.
@@ -245,3 +245,13 @@ Testing Library docs).
 
 **Composition pass, 2026-11-16.** §12.16 and §12.17 added. Idea taken from the composition rules of the Vercel agent-skills repository (`composition-patterns`: a context interface of state, actions and meta that any provider implements; lifting state into a provider so siblings outside the frame can read it), read in its generated AGENTS.md on 2026-11-16; the file states no licence and the repository's licence file was not read, so the credit is to the idea only and the wording is ours. Already held before this pass and not repeated: boolean-prop sprawl and explicit variants (§8.8), compound components (§12.6), children over render props (§12.5), ref as a prop (§12.11). Not taken: the `use()` replacement for `useContext`, which §12 does not need to rule on.
 
+**Re-checked on 2026-12-10, 16.3.8 to 16.5.1** (the 16.4 and 16.5 release posts, the v16.4.0 and v16.5.0 notes, and
+the documentation pages for `instant`, `partialPrefetching`, `revalidateTag` and the remote cache directive): no rule
+became wrong. The two `[verify]` markers of §14 are resolved: the `instant` segment export is stable from 16.3.0 and
+`partialPrefetching` was introduced in 16.3.0. Completed in §14: the cache key and cross-deployment persistence of
+the remote variant under Turbopack (rules 6 and 8, from 16.5), tag case-sensitivity (rule 19), `navigation()`,
+`prefetch()` and the `navigation` link value (rule 20). Seen and not turned into rules: the `ensureStatic` segment
+export (16.4), and Cache Components enabled by default in new projects from 16.4. Not read: the patch notes from
+16.3.9 to 16.4.6 and 16.5.1; the 128-tag limit and the limits of §15 were not re-read. The documentation now
+prefers `io()` to `connection()` with Cache Components (rules 7 and 16 still name `connection()`); since when is
+unknown, so the rules were left as they are.

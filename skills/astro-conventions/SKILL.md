@@ -48,7 +48,8 @@ written or modified, during `code` (6) and `review` (8).
 ### 3. Scripts, styles and HTML
 1. **A plain `<script>` in an `.astro` file is processed**: bundled, TypeScript-capable, typed as a module, deduplicated
    across components (included once per page, so attach listeners with a query over all matches rather than by
-   id), and inlined when small. `is:inline` opts out; scripts outside `src/` also need it.
+   id), and inlined when small. `is:inline` opts out. A script in `public/` needs it; from 7.4.9 a `<script src>` pointing with a
+   root-relative path at a project file outside `src/` is bundled like the others.
 2. **Component styles are scoped by default**; `is:global` opts out. Prefer scoped styles and name a global style
    deliberately.
 3. **`set:html` injects a raw HTML string like `innerHTML`; `set:text` escapes.** Use `set:html` only on trusted
@@ -149,3 +150,10 @@ nothing about them was written. Refresh with `skills/source-freshness` on the ne
 never run on real work.
 
 Independent verification 2026-10-21: 17 checked, 17 matched, 0 corrected, 0 unverified
+
+**Re-checked against the changelog on 2026-12-10, 7.3.5 to 7.5.0** (`packages/astro/CHANGELOG.md`, read in full
+for that range): one rule corrected, 3.1, where a script outside `src/` no longer always needs `is:inline`
+(7.4.9, pull request 18611; the documentation guide still carried the older sentence that day, so the rule follows
+the changelog). The CSRF paragraph still matches. Seen and not turned into rules: the minimum Node.js version is
+22.22.0 from 7.4.0, and `serverIslands.routePrefix` exists from 7.5.0. Behaviour for paths other than a
+root-relative `src` was not tested.
