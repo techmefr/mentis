@@ -25,13 +25,18 @@ version published in the Official Journal of 4.5.2016, not a consolidated or cor
 2. **Any figure not in the text read** (alert thresholds, drill frequency, template lengths): none is given; they
    belong to the user's own policy.
 3. **Guidance of the Board or of any authority** on breach examples, notification practice or the criteria for an
-   assessment. Not read.
+   assessment. Not read. The Board put a breach notification template and an impact assessment template to public
+   consultation in 2026; neither was shown as final on its guidance page on 2026-12-10
+   (https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en).
 4. **Article 36(4) and (5)** (legislative proposals, Member State prior authorisation): read, not used, out of an
    engineering method's scope.
 
 ## Not verified
-1. **Consolidated version, corrigenda and amending acts** were not checked; the block tells the reader to read the
-   current text before relying on a period.
+1. **Consolidated version and corrigenda** were not checked; the block tells the reader to read the current text
+   before relying on a period. Checked on 2026-12-10: the proposal to amend the Regulation (Digital Omnibus,
+   COM(2025) 837, procedure 2025/0360(COD)) was still awaiting a committee decision on the Legislative
+   Observatory, so no adopted act changes the 72-hour period
+   (https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)).
 2. **Recitals**, which bear on how the articles are read, were not read.
 3. **National law**, authority lists under Article 35(4) and (5), the name of the competent authority under
    Article 55, and any sector-specific notification duty (other regimes with their own incident rules) were not

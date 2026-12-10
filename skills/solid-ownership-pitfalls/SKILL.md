@@ -11,9 +11,17 @@ once, and every reactive primitive belongs to the owner that was active when it 
 creates a primitive in the wrong owner, or outside one, breaks quietly. Each rule says what you see when it is
 missed.
 
-**Version scope: Solid 1.x.** At the time of reading the stable release line is 1.9 and a 2.0 line exists only
-as a release candidate. A 2.0 migration section was therefore not written; a 2.0 project needs its own source
-read first (see the origin notes).
+**Version scope: Solid 1.x.** Solid 2.0 became the stable line on 2026-11-17 (2.0.5 on 2026-12-10), with 1.9
+kept under the `v1-latest` tag. The premise above holds on both lines; these rules do not, per the 2.0 migration
+guide read 2026-12-10, and on a 2.x project they are replaced as follows:
+- a root created inside an owner is now disposed with that owner; detach with `runWithOwner(null, ...)` (§1.1.4);
+- `Dynamic` is deprecated for the `dynamic(source)` factory (§1.1.2);
+- store setters take a draft, not a path, so `reconcile` is called inside the setter and the `setStore("key", fn)`
+  wrapper rule no longer has that form; `unwrap` is `snapshot` (§2.1);
+- `on:` is a compile error on a native element: a ref callback adds the listener (§2.4.3);
+- a test needs `flush()` after a setter before it reads, since writes are batched in a microtask (§3).
+
+`skills/solid-conventions` carries the 2.x rules. The testing helpers of §3 were not re-read for 2.x.
 
 Standalone block, written while the broader Solid conventions block was still on a branch; both are now on main. Overlaps with `skills/solid-conventions` (2026-10-19); cross-referenced, not merged. (see
 [`references/origin.md`](./references/origin.md)).

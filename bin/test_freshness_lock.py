@@ -31,7 +31,8 @@ today = datetime.date(2026, 10, 2)
 good_t = {"vite": {"blocks": ["vite-bundler-conventions"]}}
 good_l = {"vite": {"version": "8.3.2", "generatedAt": "2026-10-02"}}
 
-check("the committed files are consistent", lock.validate(lock.load(lock.TRACKED), lock.load(lock.LOCK), skills, today), [])
+newest = max(datetime.date.fromisoformat(entry["generatedAt"]) for entry in lock.load(lock.LOCK).values())
+check("the committed files are consistent", lock.validate(lock.load(lock.TRACKED), lock.load(lock.LOCK), skills, newest), [])
 check("a consistent pair has no problem", lock.validate(good_t, good_l, skills, today), [])
 check("a tracked package missing from the lock", len(lock.validate(good_t, {}, skills, today)), 1)
 check("a locked package that is not tracked", len(lock.validate({}, good_l, skills, today)), 1)

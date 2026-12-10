@@ -25,8 +25,11 @@ answers an empty HTTP 202 to curl and to the fetch tool). It is not the consolid
 ## Not verified
 1. **Annexes III and IV** (important and critical categories), Annex I, Annex VII and the product lists.
 2. **Harmonised standards, implementing and delegated acts**, SBOM format, support-period guidance.
-3. **National authorities, penalties, transitional provisions** (Articles 64, 69) and the consolidated text and
-   amendments after 20.11.2024.
+3. **National authorities, penalties, transitional provisions** (Articles 64, 69) and the consolidated text.
+   The acts listed against the Regulation on EUR-Lex were checked on 2026-12-10: Delegated Regulation (EU)
+   2025/1535 and Implementing Regulation (EU) 2025/2392 are now cited in parts 1 and 3; Regulation (EU) 2025/327
+   replaces the wording of Article 13(4) from 26 March 2027. The Commission guidance C/2026/6013 (OJ 17.11.2026)
+   covers scope, stewards and classes and was not read.
 4. **Recitals** on open source and non-commercial supply were not read; the open-source part rests on the
    articles only.
 5. **Own guidance, flagged in the text:** register fields, per-product role table, re-run triggers, escalation

@@ -9,6 +9,11 @@ was built or run while writing it.
 **Overlap note.** A broader Solid conventions block now exists as `skills/solid-conventions`. This block was written standalone, with a name that cannot collide, to hold the gaps found in a comparison against it. Overlaps with `skills/solid-conventions` (2026-10-19); cross-referenced, not merged.
 
 ## Version scope
+**Re-checked 2026-12-10:** the package registry shows 2.0.5 as `latest` (2.0.0 published 2026-11-17) and 1.9.20
+under `v1-latest`. The block stays on 1.x; the five rules that change on 2.x are listed in `SKILL.md`, from
+`documentation/solid-2.0/MIGRATION.md` of the `solidjs/solid` repository (MIT), read in full that day. How a
+function value is stored in a 2.x store, and the testing library's 2.x release, were not verified.
+
 **Solid 1.x.** The package registry read on 2026-10-08 showed the stable tag on a 1.9 release, a beta on 1.10
 and the `next` tag on a 2.0 release candidate. The lint plugin documentation describes 2.0 behaviour for several
 rules; those 2.0-only rules (renamed lifecycle and batching functions, the two-argument effect, writes in owned

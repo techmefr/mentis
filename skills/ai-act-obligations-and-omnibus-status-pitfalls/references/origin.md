@@ -38,6 +38,8 @@ into force on the third day after publication. Seen on the Legislative Observato
 2. **Whether the proposal's removal of Article 49(2) registration made it into the act**; Article 49 was read in its
    original form only.
 3. **Commission guidelines** on Article 6 and Article 50, codes of practice and harmonised standards: none opened.
+   The dates and the adoption chain were re-read in Regulation (EU) 2026/1744 on 2026-12-10 and match; the
+   Legislative Observatory file listed no corrigendum.
 4. **Article 26 and the deployer obligations of Chapter III**, and the Article 99 penalty rules as amended.
 5. **The computation threshold and criteria** for systemic-risk models, and the delegated acts amending them.
 6. **Own guidance, flagged in the text:** the triage order, the inventory fields, the change, incident and literacy logs,

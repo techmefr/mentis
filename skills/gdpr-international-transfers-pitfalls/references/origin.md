@@ -35,7 +35,10 @@ version published in the Official Journal of 4.5.2016, not a consolidated or cor
 ## Not verified
 1. **Consolidated version, corrigenda and amending acts** were not checked.
 2. **Recitals** were not read.
-3. **Commission decisions, Board guidance, authority guidance and case law** on transfers were not read.
+3. **Commission decisions, Board guidance, authority guidance and case law** on transfers were not read. The
+   Commission's list of adequacy decisions was read on 2026-12-10 for part 2, point 1. An appeal against the
+   judgment on the Data Privacy Framework is pending before the Court of Justice (case C-703/25 P, notice in the
+   Official Journal, https://eur-lex.europa.eu/eli/C/2025/6610/oj/eng); its state was not followed further.
 4. **National law**, and the name of the competent authority, were not checked.
 5. **Own guidance, flagged in the text:** the inventory checklist of dull flows, the register fields, the
    sub-processor change as register event, the vendor location questions, the design-time check, the evidence
