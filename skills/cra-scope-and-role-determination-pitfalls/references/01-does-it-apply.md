@@ -37,7 +37,9 @@
    developed or modified exclusively for national security or defence, or specifically designed to process
    classified information. Article 2(5) lets the application be limited or excluded where other Union rules
    address the same risks and give the same or a higher level of protection, with the Commission empowered to
-   specify this by delegated act. Own guidance: for each product write which exclusion was considered, the
+   specify this by delegated act. One exists: Delegated Regulation (EU) 2025/1535 excludes products within
+   Regulation (EU) No 168/2013, except L1e vehicles designed to pedal (https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R1535 , read
+   2026-12-10). Own guidance: for each product write which exclusion was considered, the
    sentence read, and who decided; "none applies" is also a recorded decision.
 7. **Substantial modification can change the answer.** Article 3(30) defines substantial modification as a
    change after placing on the market that affects compliance with the Part I essential requirements or modifies

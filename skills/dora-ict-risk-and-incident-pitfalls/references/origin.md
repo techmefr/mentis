@@ -26,10 +26,15 @@ retrieving official text: `business/regulatory-watch` §5.
 4. **Technical standards and delegated acts** under Articles 15, 18, 20, 28 and 30. Not read.
 
 ## Not verified
-1. **Consolidated version, corrigenda and amending acts** were not checked; the block tells the reader to read
-   the current text.
+1. **Amending acts**: the EUR-Lex document page of the Regulation, checked on 2026-12-10, lists corrigenda and
+   no amending act (https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022R2554), so the articles read
+   are unamended. The corrigenda and the consolidated version were not opened; the block still tells the reader to
+   read the current text.
 2. **Technical standards** (incident classification and thresholds, reporting content, time limits and
    templates, register templates, subcontracting content) and national transposition or supervisory practice.
+   EUR-Lex lists the supplementing acts by number, which is where to start reading: Regulations (EU) 2024/1502,
+   2024/1505, 2024/1772, 2024/1773, 2024/1774, 2025/295, 2025/301, 2025/420, 2025/532 and 2025/1190 (list read
+   2026-12-10, none opened).
 3. **Whether any given entity or supplier is in scope**, or critical, and which category applies.
 4. **Own guidance, flagged in the text:** the two-field incident record, dummy-incident route tests, the
    register row design, the clause checklist with locations, the audit evidence pack, the exit data export test.

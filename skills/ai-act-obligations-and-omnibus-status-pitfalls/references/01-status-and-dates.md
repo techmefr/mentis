@@ -26,8 +26,10 @@
    requirements), with the exception of Article 6(5), apply from 2 December 2027 for systems classified high-risk under
    Article 6(2) and Annex III, and from 2 August 2028 for those under Article 6(1) and Annex I; Articles 102 to 110
    apply from 27 July 2026. Point 39 adds that a provider of generative systems placed on the market before
-   2 August 2026 must take the steps to meet Article 50(2) by 2 December 2026, and replaces Article 111(2). The
-   original dates for the other parts of Article 113 were not shown as changed in the points read.
+   2 August 2026 must take the steps to meet Article 50(2) by 2 December 2026, and replaces Article 111(2), which
+   keeps 2 August 2030 for high-risk systems intended for public authorities. The original dates for the other
+   parts of Article 113 were not shown as changed in the points read. **Re-read on 2026-12-10: both 2 December 2026
+   dates are past**, so the new prohibitions and the Article 50(2) step are applicable law, not upcoming.
 5. **Not every Omnibus change is about dates.** The act as read also replaces Article 4 (AI literacy), inserts new
    prohibitions at Article 5(1) (ba) and (bb), adds paragraphs 1a to 1c to Article 6 on safety components, and
    replaces Article 50(7) on codes of practice. See parts 2 and 3. Own guidance: re-reading the dates and missing these
@@ -38,8 +40,9 @@
    was not read and may lag.
 7. **Say what you read and when.** Own guidance: in the readiness note write "Article 113 as amended by Regulation
    (EU) 2026/1744, read on <date>, re-read before relying", never a bare date.
-8. **Guidance and standards were not read.** The Commission was to publish guidelines on Article 6 and on Article 50;
-   whether they exist, and what they say, were not checked. Do not quote a guideline without opening it.
+8. **Guidance and standards were not read.** The Commission was to publish guidelines on Article 6 and on Article 50.
+   On 2026-12-10 its AI page listed guidelines on Article 50 transparency dated 20.07.2026 and nothing on Article 6
+   (https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai); what they say was not read. Do not quote a guideline without opening it.
 9. **What this part cannot settle.** Whether an act published after the one read changed any date, how a national
    authority applies a date, and what a transitional rule means for a particular system are for counsel. Not legal
    advice, escalate to counsel.

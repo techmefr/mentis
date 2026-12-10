@@ -13,8 +13,11 @@ done. This block is a working method, not legal advice, and it does not replace 
 | Directive (EU) 2022/2555, Articles 2, 3, 4(1) and (2), 20, 21, 23 and 41, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555 | Official text of the European Union, reused with mention of the source | Scope and categories, registration, sector-act carve-out, management body duties, the measures list, reporting stages and the significance test, transposition |
 
 Read in a real browser (EUR-Lex answers an empty HTTP 202 to curl and to the fetch tool). The text is the Official
-Journal publication of 27.12.2022, not a consolidated version; amending acts and corrigenda were not checked and
-must be before any period or date is relied on.
+Journal publication of 27.12.2022, not a consolidated version. Re-checked on 2026-12-10 against the EUR-Lex
+document page of the directive (https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555): corrigenda
+are listed, no amending act. The corrigenda were not opened, and the article wording was not re-read: "unamended"
+rests on the absence of an amending act. The Court notice for case C-1089/26 and the French Senate file were read
+the same day for part 1, point 6.
 
 ## Removed
 1. **Any national rule.** No member-state law was read; none is stated.
@@ -26,7 +29,8 @@ must be before any period or date is relied on.
 
 ## Not verified
 1. **Annexes, definitions and the size ceilings** of the enterprise-size recommendation.
-2. **Consolidated version, amendments and corrigenda** after 27.12.2022.
+2. **The corrigenda** listed on EUR-Lex (one covers the English version) and the content of the two pending
+   amendment proposals.
 3. **National transposition** in every member state, including when awareness is deemed to start, periods, thresholds,
    channels and liability.
 4. **Whether any implementing act** specifies significant incidents or technical requirements for a given entity.

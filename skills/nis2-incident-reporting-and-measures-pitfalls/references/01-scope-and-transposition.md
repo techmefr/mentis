@@ -3,7 +3,9 @@
 > Part 1 of `skills/nis2-incident-reporting-and-measures-pitfalls`. Read it before a duty is stated or planned.
 > Source: Directive (EU) 2022/2555, Articles 2, 3, 4 and 41, Official Journal of 27.12.2022,
 > https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555 , read 2026-10-19. Original
-> publication, not a consolidated version; amendments were not checked. Statements are in our own words. Sentences
+> publication, not a consolidated version. The EUR-Lex document page was re-checked on 2026-12-10: it lists
+> corrigenda and no amending act, so the articles read are unamended; two proposals to amend the directive are
+> pending (point 6). Statements are in our own words. Sentences
 > marked "own guidance" are ours.
 
 1. **The directive applies to types of entity listed in two annexes (Article 2(1)).** It covers public or private
@@ -31,7 +33,14 @@
    they had to adopt and publish measures to comply and to apply them from 18 October 2024, with a reference to the
    directive. Own guidance: for every member state in which the organisation provides services, locate the national
    law and its competent authority and CSIRT, read it, and record the date read. Do not state a national rule, period,
-   threshold or penalty until you have read that text; this block read none.
+   threshold or penalty until you have read that text; this block read none. **The date is not the state of the
+   law.** Checked on 2026-12-10: the Commission brought actions before the Court of Justice against France (case
+   C-1089/26), Spain (C-1080/26) and Ireland (C-1076/26) in October 2026 for failure to transpose
+   (https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:62026CN1089); in France the transposition bill was
+   still before Parliament, registered at the Senate on 24 November 2026 after the National Assembly's vote
+   (https://www.senat.fr/dossier-legislatif/pjl24-033.html). A member state without a law in force is a question
+   for counsel, not a reason to assume no duty. Two proposals to amend the directive, COM(2026) 13 and the Digital
+   Omnibus COM(2025) 837, were pending and not adopted; a proposal binds nobody.
 7. **Question list for counsel (own guidance).** Which entity in the group is covered, and as essential or important;
    in which member states; whether another sector act displaces the directive for us; which national law, authority
    and channel apply in each state; whether registration is due; whether suppliers or customers are caught indirectly.

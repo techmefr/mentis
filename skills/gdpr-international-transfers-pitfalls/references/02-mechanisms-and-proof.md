@@ -12,7 +12,12 @@
    says the decision is an implementing act that specifies its territorial and sectoral application. Own guidance:
    the register cites the decision relied on, its scope (the whole country, a sector, a list of certified
    recipients) and the date it was checked, because a decision limited to a sector does not cover a recipient
-   outside it. The current list was not read: the DPO supplies it.
+   outside it. The DPO supplies the list. As a starting point only, the Commission's page listed on 2026-12-10: Andorra,
+   Argentina, Brazil, Canada (commercial organisations), the Faroe Islands, Guernsey, Israel, the Isle of Man,
+   Japan, Jersey, New Zealand, the Republic of Korea, Switzerland, the United Kingdom, the United States
+   (participants in the Data Privacy Framework only), Uruguay and the European Patent Organisation
+   (https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en).
+   The decisions themselves and their scope were not opened.
 2. **Decisions change.** Article 45(3) provides for a periodic review of a decision at least every four years;
    Article 45(5) lets the Commission repeal, amend or suspend a decision without retroactive effect when a country
    no longer ensures an adequate level; Article 45(8) says the Commission publishes the list of such decisions in

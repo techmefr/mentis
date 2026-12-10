@@ -27,7 +27,10 @@
    development and vulnerability handling, including voluntary reporting. Article 24(2): cooperation with market
    surveillance authorities and handing over that documentation on reasoned request. Article 24(3): Article
    14(1) applies to the extent the steward is involved in development, and Article 14(3) and (8) to the extent
-   severe incidents affect systems the steward provides for development. Re-read before relying.
+   severe incidents affect systems the steward provides for development. ENISA and the Commission's reporting
+   page both state that steward reporting applies from 11 December 2027, not from the September 2026 date of
+   manufacturers (https://digital-strategy.ec.europa.eu/en/policies/cra-reporting , read 2026-12-10). Re-read
+   before relying.
 5. **Voluntary attestation exists.** Article 25 lets the Commission, by delegated act, set up voluntary security
    attestation programmes for free and open-source products, to facilitate Article 13(5) diligence. Whether any
    programme has been established was not checked.
@@ -37,6 +40,9 @@
    Annex III into classes I and II. Article 8 empowers the Commission to require a European cybersecurity
    certificate for categories in Annex IV. Own guidance: the annex lists were not read for this block; record
    the candidate category and the question "does a listed category match its core functionality", and send it to
-   counsel with the Annex text read at that time. A product matching no listed category is the default case.
+   counsel with the Annex text read at that time. Implementing Regulation (EU) 2025/2392 of 28.11.2025,
+   adopted under Article 7(4), gives the technical description of the Annex III and IV categories and is the text
+   to read beside the annexes (https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R2392 , existence checked 2026-12-10, content not read). A
+   product matching no listed category is the default case.
 7. **Stop and escalate** on any open-source publication with a company behind it, any sponsored project, and any
    product whose core function sounds like authentication, network protection or a central system function.
