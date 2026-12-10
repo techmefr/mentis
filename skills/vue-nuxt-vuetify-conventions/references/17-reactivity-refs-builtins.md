@@ -33,7 +33,8 @@
    the owner and is never stopped: keep the stop function and call it, or move the creation before the `await`.
 9. **`watch` is shallow on a ref and implicitly deep on a reactive object.** Deep traversal costs in proportion to
    the object; use a getter returning exactly what matters, or a depth number (3.5+), instead of `deep: true` on a
-   big structure.
+   big structure. With an array of sources the depth number is applied to each source only from 3.5.47; below
+   that, give each source its own getter.
 10. **`watchEffect` tracks only what is read before its first `await`.** In an async effect, read the dependencies
     first or use `watch` with an explicit source, which also states the dependency.
 11. **Watcher callbacks run before the component's DOM update by default.** To read the updated DOM, use

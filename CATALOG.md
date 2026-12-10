@@ -829,7 +829,7 @@ closing this costs nothing that made this repo cheaper to load.
 | csharp | 37 / 56,718 | 1 / 36,691 | −20,027 | x1.55 |
 | design-patterns | 7 / 12,179 | 1 / 11,717 | −462 | x1.04 |
 | flutter | 40 / 20,772 | 1 / 26,396 | +5,624 | x0.79 |
-| nuxt | 21 / 19,869 | 1 / 27,867 | +7,998 | x0.71 |
+| nuxt | 21 / 19,869 | 1 / 27,891 | +8,022 | x0.71 |
 | python | 20 / 22,097 | 2 / 28,280 | +6,183 | x0.78 |
 | project-management | 10 / 14,536 | 2 / 17,002 | +2,466 | x0.85 |
 | bi, design, xefi | 16 / 17,306 | 4 / 34,051 | +16,745 | x0.51 |
@@ -862,7 +862,7 @@ laravel: laravel-conventions 41,654, php-patterns 7,418, inertia-conventions 7,5
 csharp: dotnet-conventions 36,691
 python: python-conventions 21,374, data-pipeline-conventions 6,906
 flutter: flutter-conventions 26,396
-nuxt: vue-nuxt-vuetify-conventions 27,867
+nuxt: vue-nuxt-vuetify-conventions 27,891
 global: code-baseline 10,384, security-hardening 11,908, api-design 6,911, documentation-adr 2,977, observability-instrumentation 3,975, run-generated-tests 959
 project-management: product-ownership 10,118, spec 6,884
 design-patterns: design-patterns 11,717

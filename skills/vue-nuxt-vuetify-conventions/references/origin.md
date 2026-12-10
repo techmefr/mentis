@@ -367,3 +367,11 @@ rules: the `nuxt/server` import source with schema-validated readers (4.6; the h
 at 4.4.0, which widens the toolkit-first rule. Not read: the rendered documentation site, the 4.7 release post, the
 4.6.3 and 4.6.4 notes beyond a keyword scan, the Vuetify per-component pages and the Nuxt module for Vuetify.
 Nothing was run on 4.7.1 or 4.4.0. Both packages are now in the freshness lock, where they were missing.
+
+**Vue 3.5.44 to 3.5.47, read 2026-12-10** from the `vuejs/core` changelog (four patch releases, bug fixes and
+performance only, no new API and no deprecation). No rule was wrong. One complement: §17.9, a numeric `deep` on
+a multi-source watch is applied to each source from 3.5.47. Fixes that touch a rule's subject without changing
+it: a `once` watcher stops when its callback throws (3.5.44) and is not re-entered (3.5.47), §17.12;
+`onScopeDispose` runs in a stopped scope (3.5.45); a function default on a destructured union-typed prop is no
+longer wrapped in a factory (3.5.47), §1.24; several KeepAlive, Suspense, Teleport and hydration fixes. Not
+read: the linked pull requests and the rendered documentation. Nothing was run on 3.5.47.
