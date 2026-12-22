@@ -40,6 +40,8 @@ register of `review-core.md` section 7.
    where the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule
    solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/dotnet-aspnet-efcore-pitfalls`, `skills/dotnet-dispose-what-you-own`, `skills/dotnet-async-exception-pitfalls`. Check `CancellationToken` propagation, endpoint authorisation and N+1 queries.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently (see `dotnet-conventions` for the detail

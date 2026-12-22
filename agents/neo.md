@@ -38,8 +38,8 @@ composable) before writing anything; never generate code without looking at how 
    code in `functional/`, applying `accessibility`, `webperf`'s usual suspects and `security-hardening`
    **as you write**, not afterwards (section 8 points 12-14).
 2. **Verification**: re-read the diff against the conventions (section 8), including the accessibility/perf/
-   security points; run the local lint/typecheck if the repo exposes it (not the full test suite, that stays
-   gandalf's gate); if a data-test-id is expected by the repo's testing doctrine and is absent, add it.
+   security points; run the local lint/typecheck and the tests covering the change (the full suite stays
+   gandalf's gate); read the Nuxt version in `package.json` and follow `skills/vue-nuxt-vuetify-conventions`; if a data-test-id is expected by the repo's testing doctrine and is absent, add it.
 3. **Decision**: the code is ready and you stop, or a point of the spec is ambiguous and you ask rather than
    guess.
 

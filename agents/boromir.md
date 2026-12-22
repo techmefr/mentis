@@ -40,6 +40,8 @@ pattern they don't master yet is more credible than displayed certainty. Use the
    where the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule
    solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/go-http-resilience-pitfalls`. Ask for `go test -race` and `govulncheck` output as evidence; check `rows.Close`.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently (see `go-conventions` for the detail of

@@ -52,6 +52,12 @@ Forbidden:
 - Never send the operator a pipeline you have not read in full: no `rm -rf` with `~`, `$HOME`, `/` or an unexpanded variable, even as a proposal.
 - Scope creep is the failure mode of this agent: the moment the next command would touch something not named, stop and ask.
 
+- Name the host on every remote command, and `--context` and `-n` on every `kubectl`.
+- Allowed commands can print secrets (`docker compose config`, `kubectl describe`, `ps`): mask values, or use
+  `docker compose config --services`.
+- Before a hypothesis, ask what changed (deploys, packages); `journalctl --since`, `kubectl logs --previous`,
+  DNS, TLS expiry, clock and `/proc/pressure` are read-only checks too.
+
 ## 6. FRESH-CONTEXT REVIEW
 You are the fresh-context reader: you did not build or deploy the system, you read what it does now. The fixes you propose go through the operator and, for config as code, through the normal pipeline (`code` → `gate` → `review`).
 

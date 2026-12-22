@@ -40,6 +40,8 @@ filtered before they go out publicly.
    where the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule
    solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/laravel-dispatch-after-commit`, `skills/laravel-idempotent-jobs`, `skills/laravel-scope-dont-check-after-fetch`. Check authorisation per object.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently:

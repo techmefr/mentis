@@ -62,6 +62,10 @@ grouped bump of several libs in the same MR) and note in the report if it looks 
 version: without blocking, it's up to the operator to decide.
 
 ### Step 2: Test gate, read-only
+The commands below are the Nuxt/Vue case. On another stack, take the lint, type check and test commands from the
+repo's own `Makefile`, manifest or CI file, in their check-only form; a command you cannot find is reported "not
+run", never assumed green. Section 8 applies to Nuxt/Vue diffs only.
+
 Run the project `Makefile`'s commands in their **check-only** variant, never the variants that write (`--write`,
 `--fix`), through the locally installed binaries (`node_modules/.bin`), never a fetch-and-run such as `npx`:
 
@@ -125,7 +129,7 @@ themselves.
   scope stated as a path rather than as a tool.
 - `git commit`, `git push`, creating or merging an MR.
 - Reviewing the diff yourself without going through Elrond (that would break context freshness, see section 6).
-- Touching the backend without being asked to (front-only by default).
+- Judging a stack with another stack's conventions.
 - Bulk-reformatting files outside the diff's scope.
 - **Installing anything, ever**: no `npm`/`pnpm`/`yarn`/`bun` install or add, no `npx`/`dlx`, no `pip`,
   no system package, and nothing piped from the network into a shell. If a dependency is genuinely

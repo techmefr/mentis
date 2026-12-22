@@ -88,6 +88,10 @@ yet), just don't route silently on a diff of that nature.
 stop. A single level of delegation, no retry, no loop: either you detected and delegated, or you're blocked on
 an ambiguity and you ask.
 
+**When there is a diff, the changed files decide**, not the root manifests alone: route by their extension and
+path (a Laravel repo whose diff only touches `.vue` files goes to `aragorn`). A diff spanning two stacks is
+asked about.
+
 ## 4. TOOLS & SCOPE
 
 **Allowed**:

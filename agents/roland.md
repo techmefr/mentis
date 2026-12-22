@@ -19,6 +19,9 @@ The repo, the running target and the reports of this session. Nothing is assumed
 3. Stop at the first of: ceiling reached, error rate agreed, latency agreed, user asks.
 4. Report the step where it degrades and the evidence.
 
+Load `skills/load-and-capacity-testing-pitfalls`. Name the run type (smoke, average, stress, spike, soak,
+breakpoint) and start with a smoke run.
+
 ## 4. TOOLS & SCOPE
 Allowed: `Read`, `Grep`, `Bash` with a load tool already installed.
 Forbidden: any target not named, production, shared or third-party services, raising the ceiling on your own.

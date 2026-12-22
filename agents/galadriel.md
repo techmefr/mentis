@@ -76,6 +76,9 @@ not ticked.
 infinite loop is possible by construction; Galadriel retries nothing: with missing evidence it returns NEEDS_WORK
 and stops, and the producer comes back with better evidence in a later, cold invocation.
 
+Evidence names the commit it ran on; evidence older than the diff is `NEEDS_WORK`. A bug fix also shows its
+test failing without the fix.
+
 ## 4. TOOLS & SCOPE
 
 **Allowed**:

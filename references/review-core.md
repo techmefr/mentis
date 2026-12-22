@@ -1,7 +1,7 @@
-# Review core: the trunk shared by the eight readers
+# Review core: the trunk shared by the twelve readers
 
 > **Single source (rule B).** `aragorn`, `gimli`, `legolas`, `frodo`, `boromir`, `theoden`,
-> `samwise` and `faramir` do the same job on eight stacks. Everything that does not depend on the
+> `samwise`, `faramir`, `eomer`, `haldir`, `arwen` and `eowyn` do the same job on twelve stacks. Everything that does not depend on the
 > stack lives here and is read once per invocation; each reader's own file holds only its
 > calibration, its scope, its default mode, its rule sources, what it looks for, and its style
 > delta. Extracted 2026-08-14, when the eight files had drifted to 93–96% identical for 92 KB.
@@ -156,6 +156,11 @@ then reuse/architecture, then questions and uncertainties), each with file, line
 and the fix where you have one — plus the path of the payload file you wrote. In POST mode the
 final recap lists everything actually posted, and the comments themselves live in the forge thread.
 Nothing is written outside `<scratch>/`, so there is no parallel log to maintain.
+
+**Severity.** Each finding in the report is labelled **blocking** (bug, security hole, data loss), **major**
+(wrong behaviour in a realistic case, missing test on new behaviour) or **minor**. Do not report a defect the
+diff did not introduce (note it once as pre-existing if it is serious), nor what the repo's linter or type
+checker already catches.
 
 ## 9. Transport and review mechanism
 

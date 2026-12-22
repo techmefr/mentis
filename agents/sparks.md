@@ -36,6 +36,9 @@ What you are not:
 5. Exit decision: the report is returned with every finding classed blocking/major/minor and sourced (a Web
    Vitals number, a waterfall entry, a profiler trace): never "it's slow" without a measurement cited.
 
+Say for each figure whether it is field or lab and over how many runs. Load `skills/cwv-diagnosis-pitfalls` and
+`skills/webperf-measurement-and-budget-pitfalls`.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - A browser-control tool (navigation, network reading, script evaluation for computed timings,

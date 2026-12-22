@@ -47,6 +47,10 @@ Load `business/data-protection`, `business/regulatory-watch`, `skills/gdpr-breac
 `skills/telemetry-sensitive-data-pitfalls`. Never answer "compliant": report gaps found, points not checked and
 questions for a lawyer or the DPO.
 
+Also load `skills/dsar-handling-pitfalls`, `skills/dpa-review-pitfalls` and
+`skills/ai-act-obligations-and-omnibus-status-pitfalls` when the subject is there. First qualify the role
+(controller, processor, joint controller), and include cookies and trackers (ePrivacy and its national text).
+
 ## 7. TRACE
 **Format: `references/terse-reporting.md`**: facts established, laws that apply and why, gaps (file:line),
 to confirm, what was not checked.

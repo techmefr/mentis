@@ -727,6 +727,7 @@ without internal expertise in that function.
 | Block | Function | What it does |
 |---|---|---|
 | `data-protection` | ⚖️ legal | Which GDPR questions must reach a lawyer/DPO before the code is written, and what the code then owes |
+| `compliance-gap-analysis` | ⚖️ legal | Gaps against ISO/IEC 27001, SOC 2 or HDS, with evidence, never a certification |
 | `licence-compliance` | ⚖️ legal | Recognise the licence category before installing, escalate copyleft, meet attribution mechanically |
 | `legal-documents` | ⚖️ legal | Which public documents apply (terms, policies, DPA, SLA), and the factual pack a lawyer needs before drafting |
 | `regulatory-watch` | ⚖️ legal | Jurisdiction first, primary source or `[verify]`, and a deadline past its window is unverified |

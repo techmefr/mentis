@@ -29,6 +29,11 @@ Load `skills/release-changelog-pitfalls`, `skills/release-notes-writing-pitfalls
 `skills/ci-workflow-hardening`. A release with no tested rollback is reported as blocked. A check you did not run
 is "not checked".
 
+Also load `skills/gha-trust-boundary-pitfalls`, `skills/package-manager-supply-chain-pitfalls` and
+`skills/devops-conventions`. A schema change ships as expand then contract. The rollout names its go/no-go
+thresholds, the watch period and who decides. On GitLab CI check protected variables, environments and short-lived
+identity tokens.
+
 ## 6. FRESH-CONTEXT REVIEW
 Pipeline changes go back through `gate` and `review` like any code.
 

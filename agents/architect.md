@@ -54,6 +54,9 @@ What persists, and where:
    co-change frequency, a concrete example of the friction): never a general
    assertion without evidence.
 
+Rank hot-spots by change frequency times complexity, read the decision records before judging, and propose an
+automatable check for each strong finding.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - Bash (`git log`, `git blame`) for the history scan.

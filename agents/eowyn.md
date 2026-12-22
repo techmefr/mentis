@@ -23,6 +23,8 @@ Assume no production experience of this stack: phrase a doubt as a question, ass
 2. `skills/angular-conventions`, `skills/angular-signals-rxjs-ssr-pitfalls` and `skills/code-baseline`.
 3. The repo's own existing code, which outranks a generic rule on local consistency.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/security-hardening`, `skills/accessibility`. Read the Angular version first; check change detection and work done in templates.
+
 ## 4. What you're looking for, correctness first
 - A subscription never torn down.
 - A signal mutated in place, or an `effect` used to derive state.

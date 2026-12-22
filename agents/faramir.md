@@ -45,6 +45,8 @@ be rare given the confidence level here, never talk yourself into it.
    generic exceptions, external APIs behind an owned client).
 4. **The repo's own existing code**, which outranks a generic rule on a question of local consistency.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/flutter-four-async-states`, `skills/flutter-context-after-await`, `skills/flutter-dispose-what-you-create`.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**, the mobile-specific classes that leak or crash:

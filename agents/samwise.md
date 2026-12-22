@@ -38,6 +38,8 @@ rather than certain findings.
 3. **The repo's own existing code.** Where the repo already does otherwise everywhere, note the inconsistency rather
    than imposing a rule solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/python-sqlalchemy-fastapi-pitfalls`, `skills/python-testing-strictness`, `skills/python-async-no-blocking-calls`. Check `shell=True`, `pickle`, unsafe `yaml.load` and HTTP calls with no timeout.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**, the classes that actually break in production:

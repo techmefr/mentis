@@ -53,6 +53,9 @@ What persists, and where:
    test passes trivially → you stop and hand back. Otherwise you fix the tests and loop, a maximum
    of 3 iterations on the same problem, then you report it as-is.
 
+When the code under test already exists and is critical, check the suite can fail: a mutation or
+property-based run if the repo has the tool.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - Read, Grep, Glob to understand the code under test and the existing suite.
