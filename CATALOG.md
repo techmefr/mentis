@@ -654,6 +654,17 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| zee | writes Java code | ✅ (written 2026-12-22; not dogfooded yet) |
+| kid | writes Angular code | ✅ (written 2026-12-22; not dogfooded yet) |
+| ballard | writes Kotlin/Android code | ✅ (written 2026-12-22; not dogfooded yet) |
+| lock | writes Swift/iOS code | ✅ (written 2026-12-22; not dogfooded yet) |
+| celeborn | product owner | ✅ (written 2026-12-22; not dogfooded yet) |
+| celebrian | UX/UI designer | ✅ (written 2026-12-22; not dogfooded yet) |
+| lindir | marketing and content writer | ✅ (written 2026-12-22; not dogfooded yet) |
+| butterbur | sales and support assistant | ✅ (written 2026-12-22; not dogfooded yet) |
+| gloin | finance operations assistant | ✅ (written 2026-12-22; not dogfooded yet) |
+| rosie | people operations assistant | ✅ (written 2026-12-22; not dogfooded yet) |
+| cirdan | legal document reader | ✅ (written 2026-12-22; not dogfooded yet) |
 | mifune | leads an authorised test campaign and merges the findings | ✅ (written 2026-12-22; not dogfooded yet) |
 | roland | bounded load test on an authorised non-production target | ✅ (written 2026-12-22; not dogfooded yet) |
 | morgan | leads an authorised pentest within a written scope | ✅ (written 2026-12-22; not dogfooded yet) |
