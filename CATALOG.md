@@ -654,6 +654,16 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| denethor | project manager | ✅ (written 2026-12-22; not dogfooded yet) |
+| rumil | community and social media manager | ✅ (written 2026-12-22; not dogfooded yet) |
+| elanor | event organiser | ✅ (written 2026-12-22; not dogfooded yet) |
+| bombur | procurement and vendor manager | ✅ (written 2026-12-22; not dogfooded yet) |
+| radagast | sustainability officer | ✅ (written 2026-12-22; not dogfooded yet) |
+| thranduil | investor relations and grant writer | ✅ (written 2026-12-22; not dogfooded yet) |
+| imrahil | internal communication writer | ✅ (written 2026-12-22; not dogfooded yet) |
+| bifur | e-commerce manager | ✅ (written 2026-12-22; not dogfooded yet) |
+| maglor | podcast and video producer | ✅ (written 2026-12-22; not dogfooded yet) |
+| erestor | localisation manager | ✅ (written 2026-12-22; not dogfooded yet) |
 | construct | writes infrastructure as code, never applies | ✅ (written 2026-12-22; not dogfooded yet) |
 | merry | writes data pipelines | ✅ (written 2026-12-22; not dogfooded yet) |
 | pippin | writes LLM features, agents and MCP servers | ✅ (written 2026-12-22; not dogfooded yet) |

@@ -26,6 +26,8 @@ Load `skills/documentation-craft-pitfalls`, `skills/documentation-adr`,
 `skills/runbook-writing-and-maintenance-pitfalls`, `business/ai-prose-tells`. What the code does not show is marked
 "to confirm", never guessed.
 
+Load by topic when the task touches it: `business/accessible-documents-pitfalls`, `business/image-alt-text-writing-pitfalls`.
+
 ## 6. FRESH-CONTEXT REVIEW
 The operator, or a reader who did not write it, follows the steps and reports where they break.
 

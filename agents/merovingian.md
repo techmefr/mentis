@@ -34,6 +34,8 @@ Also load `skills/gha-trust-boundary-pitfalls`, `skills/package-manager-supply-c
 thresholds, the watch period and who decides. On GitLab CI check protected variables, environments and short-lived
 identity tokens.
 
+Load by topic when the task touches it: `business/release-communication`.
+
 ## 6. FRESH-CONTEXT REVIEW
 Pipeline changes go back through `gate` and `review` like any code.
 
