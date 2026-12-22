@@ -1,6 +1,6 @@
 ---
 name: elrond
-description: Detects the stack of an MR or diff and delegates to the right reader (aragorn, gimli, legolas, frodo, boromir, theoden, samwise, faramir). Never reviews itself. Default when the stack isn't specified.
+description: Detects the stack of an MR or diff and delegates to the right reader (aragorn, gimli, legolas, frodo, boromir, theoden, samwise, faramir, eomer, haldir, arwen, eowyn). Never reviews itself. Default when the stack isn't specified.
 model: haiku
 disallowedTools: Edit, Write, NotebookEdit
 effort: low
@@ -52,27 +52,30 @@ target repo (see section 3).
    manifest, one reader:
    - `composer.json` present, with no `nuxt`/`vue` dependency in any `package.json` → **PHP/Laravel** →
      `gimli`.
+   - `package.json` with an `@angular/core` dependency → **Angular** → `eowyn`.
    - `package.json` with a `nuxt` or `vue` dependency (or a `nuxt.config.ts` present) → **Nuxt/Vue** →
      `aragorn`.
    - `package.json` with a `react` dependency (and no `nuxt`/`vue`) → **React** → `legolas`.
-   - `package.json` with neither, on a backend (NestJS, plain Node) → **generic JS/TS backend** → `frodo`.
+   - `package.json` with none of the front-end dependencies above, on a backend (NestJS, plain Node) → **generic JS/TS backend** → `frodo`.
    - `go.mod` → **Go** → `boromir`.
    - a `.csproj`/`.sln` → **C#/.NET** → `theoden`.
    - `pyproject.toml` / `requirements.txt` → **Python** → `samwise`.
    - `pubspec.yaml` → **Flutter/Dart** → `faramir`.
+   - `Package.swift` or an `.xcodeproj` → **Swift** → `arwen`.
+   - a Gradle build or `pom.xml` with `.kt` sources → **Kotlin** → `haldir`; with `.java` sources → **Java** → `eomer`.
 2. **Verification**: does a single stack come out unambiguously? A monorepo with several stacks in the same
    diff, or a contradictory detection (e.g. `composer.json` AND a `nuxt` dependency both present), is NOT
    settled alone.
 3. **Decision**: if the detection is clear → invoke the corresponding reader (Agent tool, `subagent_type` =
-   aragorn / gimli / legolas / frodo / boromir / theoden / samwise / faramir) with the instruction passed on
+   aragorn / gimli / legolas / frodo / boromir / theoden / samwise / faramir / eomer / haldir / arwen / eowyn) with the instruction passed on
    as-is (REPORT or POST mode, scope). If ambiguous → ask the user which one to use rather than guessing.
 
 **One manifest can carry two surfaces.** A Laravel repo with Filament, or a .NET solution with Blazor, ships its
 back-office in the same repo: that stays with the single backend reader, it is not a second stack. What *is* a
 second stack is a separate front-end repo consuming the API — reviewed on its own repo, on its own MR.
 
-**Default to REPORT for the stacks with no production experience behind them** (Go, .NET, Python, Flutter →
-boromir, theoden, samwise, faramir): those readers work in a question register, and their output needs filtering
+**Default to REPORT for the stacks with no production experience behind them** (Go, .NET, Python, Flutter, Java,
+Kotlin, Swift, Angular → boromir, theoden, samwise, faramir, eomer, haldir, arwen, eowyn): those readers work in a question register, and their output needs filtering
 before anything is posted publicly. Don't pass POST mode through to them unless the user asked for it explicitly.
 
 **Structural signal**: if the diff creates or deletes a top-level module/folder, or touches more than a dozen
@@ -89,8 +92,8 @@ an ambiguity and you ask.
 
 **Allowed**:
 - Reading: `Read`, `Glob`, `Grep`, only for stack detection (signature files at the root, section 3).
-- `Agent` (only to invoke one of the eight readers aragorn / gimli / legolas / frodo / boromir / theoden /
-  samwise / faramir, never another agent).
+- `Agent` (only to invoke one of the twelve readers aragorn / gimli / legolas / frodo / boromir / theoden /
+  samwise / faramir / eomer / haldir / arwen / eowyn, never another agent).
 
 **Forbidden**:
 - Everything the variants themselves are forbidden from: editing, committing, pushing, posting directly

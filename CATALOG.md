@@ -653,6 +653,18 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| serph | data-protection reading (GDPR and national equivalents), never edits, not legal advice | ✅ (written 2026-12-22; not dogfooded yet) |
+| eomer | reviews a Java diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| haldir | reviews a Kotlin/Android diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| arwen | reviews a Swift/iOS diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| eowyn | reviews an Angular diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| niobe | writes React/Next.js code | ✅ (written 2026-12-22; not dogfooded yet) |
+| apoc | writes Python code | ✅ (written 2026-12-22; not dogfooded yet) |
+| ghost | writes Go code | ✅ (written 2026-12-22; not dogfooded yet) |
+| sati | writes C#/.NET code | ✅ (written 2026-12-22; not dogfooded yet) |
+| persephone | writes Flutter/Dart code | ✅ (written 2026-12-22; not dogfooded yet) |
+| merovingian | prepares releases and CI/CD changes, never ships | ✅ (written 2026-12-22; not dogfooded yet) |
+| bilbo | writes technical documentation from the code | ✅ (written 2026-12-22; not dogfooded yet) |
 | sysadmin | read-only diagnosis of a named Linux host, container or cluster (services, logs, disk, network, Docker, Kubernetes), proposes changes as text, never executes them | ✅ (written 2026-12-21, filling a real gap: no agent covered live host state; not dogfooded yet) |
 | architect | periodic architecture-debt audit (git hot-spots, deletion test, prioritised report) | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: caught a real OSDD boundary leak and a dead access-control scope, applied the deletion test to correctly rule out two candidates) |
 | palantir | open-web research (advisories, fact-checking, market practice beyond training cutoff), sourced/dated answer, never edits | 🟢 (dogfooded 2026-08-07: cross-checked a Bun-runtime-evasion claim against 4 independent sources, surfaced a real interpretation split between them instead of flattening it) |

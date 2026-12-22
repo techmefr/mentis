@@ -861,6 +861,18 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `smith` | Dynamic adversarial probing on a running app, bounded to an explicitly authorised target | 🟢 Real probe, 2026-09-11 |
 | `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | ✅ Written 2026-12-21, not dogfooded yet |
 | `mouse` | Manual/exploratory testing of a flow on a running app, never edits | 🟢 Real audit, 2026-09-11 |
+| `serph` | Data-protection reading, GDPR and national equivalents; not legal advice | ✅ Written 2026-12-22, not dogfooded yet |
+| `eomer` | Reviews a Java diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `haldir` | Reviews a Kotlin/Android diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `arwen` | Reviews a Swift/iOS diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `eowyn` | Reviews an Angular diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `niobe` | Writes React/Next.js code | ✅ Written 2026-12-22, not dogfooded yet |
+| `apoc` | Writes Python code | ✅ Written 2026-12-22, not dogfooded yet |
+| `ghost` | Writes Go code | ✅ Written 2026-12-22, not dogfooded yet |
+| `sati` | Writes C#/.NET code | ✅ Written 2026-12-22, not dogfooded yet |
+| `persephone` | Writes Flutter/Dart code | ✅ Written 2026-12-22, not dogfooded yet |
+| `merovingian` | Prepares releases and CI/CD changes, never ships | ✅ Written 2026-12-22, not dogfooded yet |
+| `bilbo` | Writes technical documentation from the code | ✅ Written 2026-12-22, not dogfooded yet |
 | `keymaker` | Technical SEO audit of a live page/site, never edits | 🟢 Real audit, 2026-09-11 |
 | `sparks` | Real-world performance audit of a live page/screen (Web Vitals, waterfall), never edits | 🟢 Real audit, 2026-09-11 |
 | `link` | Technical a11y audit of a live page/site, never edits | 🟢 Real audit, 2026-09-11 |
