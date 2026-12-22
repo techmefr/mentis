@@ -862,6 +862,14 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `smith` | Dynamic adversarial probing on a running app, bounded to an explicitly authorised target | 🟢 Real probe, 2026-09-11 |
 | `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | ✅ Written 2026-12-21, not dogfooded yet |
 | `mouse` | Manual/exploratory testing of a flow on a running app, never edits | 🟢 Real audit, 2026-09-11 |
+| `construct` | writes infrastructure as code, never applies | ✅ Written 2026-12-22, not dogfooded yet |
+| `merry` | writes data pipelines | ✅ Written 2026-12-22, not dogfooded yet |
+| `pippin` | writes LLM features, agents and MCP servers | ✅ Written 2026-12-22, not dogfooded yet |
+| `durin` | writes C and C++ code | ✅ Written 2026-12-22, not dogfooded yet |
+| `balin` | reviews a C/C++ diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `rhineheart` | writes React Native code | ✅ Written 2026-12-22, not dogfooded yet |
+| `haleth` | reviews a React Native diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
+| `hurin` | coordinates an incident and writes the post-mortem | ✅ Written 2026-12-22, not dogfooded yet |
 | `zee` | writes Java code | ✅ Written 2026-12-22, not dogfooded yet |
 | `kid` | writes Angular code | ✅ Written 2026-12-22, not dogfooded yet |
 | `ballard` | writes Kotlin/Android code | ✅ Written 2026-12-22, not dogfooded yet |
