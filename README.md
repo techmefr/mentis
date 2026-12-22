@@ -862,6 +862,17 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `smith` | Dynamic adversarial probing on a running app, bounded to an explicitly authorised target | 🟢 Real probe, 2026-09-11 |
 | `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | ✅ Written 2026-12-21, not dogfooded yet |
 | `mouse` | Manual/exploratory testing of a flow on a running app, never edits | 🟢 Real audit, 2026-09-11 |
+| `zee` | writes Java code | ✅ Written 2026-12-22, not dogfooded yet |
+| `kid` | writes Angular code | ✅ Written 2026-12-22, not dogfooded yet |
+| `ballard` | writes Kotlin/Android code | ✅ Written 2026-12-22, not dogfooded yet |
+| `lock` | writes Swift/iOS code | ✅ Written 2026-12-22, not dogfooded yet |
+| `celeborn` | product owner | ✅ Written 2026-12-22, not dogfooded yet |
+| `celebrian` | UX/UI designer | ✅ Written 2026-12-22, not dogfooded yet |
+| `lindir` | marketing and content writer | ✅ Written 2026-12-22, not dogfooded yet |
+| `butterbur` | sales and support assistant | ✅ Written 2026-12-22, not dogfooded yet |
+| `gloin` | finance operations assistant | ✅ Written 2026-12-22, not dogfooded yet |
+| `rosie` | people operations assistant | ✅ Written 2026-12-22, not dogfooded yet |
+| `cirdan` | legal document reader | ✅ Written 2026-12-22, not dogfooded yet |
 | `mifune` | leads an authorised test campaign and merges the findings | ✅ Written 2026-12-22, not dogfooded yet |
 | `roland` | bounded load test on an authorised non-production target | ✅ Written 2026-12-22, not dogfooded yet |
 | `morgan` | leads an authorised pentest within a written scope | ✅ Written 2026-12-22, not dogfooded yet |
