@@ -1,7 +1,7 @@
-# Review core: the trunk shared by the twelve readers
+# Review core: the trunk shared by the fourteen readers
 
 > **Single source (rule B).** `aragorn`, `gimli`, `legolas`, `frodo`, `boromir`, `theoden`,
-> `samwise`, `faramir`, `eomer`, `haldir`, `arwen` and `eowyn` do the same job on twelve stacks. Everything that does not depend on the
+> `samwise`, `faramir`, `eomer`, `haldir`, `arwen`, `eowyn`, `balin` and `haleth` do the same job on fourteen stacks. Everything that does not depend on the
 > stack lives here and is read once per invocation; each reader's own file holds only its
 > calibration, its scope, its default mode, its rule sources, what it looks for, and its style
 > delta. Extracted 2026-08-14, when the eight files had drifted to 93–96% identical for 92 KB.

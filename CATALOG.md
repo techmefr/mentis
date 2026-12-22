@@ -654,6 +654,14 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| construct | writes infrastructure as code, never applies | ✅ (written 2026-12-22; not dogfooded yet) |
+| merry | writes data pipelines | ✅ (written 2026-12-22; not dogfooded yet) |
+| pippin | writes LLM features, agents and MCP servers | ✅ (written 2026-12-22; not dogfooded yet) |
+| durin | writes C and C++ code | ✅ (written 2026-12-22; not dogfooded yet) |
+| balin | reviews a C/C++ diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| rhineheart | writes React Native code | ✅ (written 2026-12-22; not dogfooded yet) |
+| haleth | reviews a React Native diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
+| hurin | coordinates an incident and writes the post-mortem | ✅ (written 2026-12-22; not dogfooded yet) |
 | zee | writes Java code | ✅ (written 2026-12-22; not dogfooded yet) |
 | kid | writes Angular code | ✅ (written 2026-12-22; not dogfooded yet) |
 | ballard | writes Kotlin/Android code | ✅ (written 2026-12-22; not dogfooded yet) |
