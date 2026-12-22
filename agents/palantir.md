@@ -69,6 +69,8 @@ Forbidden:
 - Dates matter: every claim is reported with when the source published it, since "current" research
   goes stale the moment it's written down.
 
+Load by topic when the task touches it: `business/evidence-appraisal`.
+
 ## 6. FRESH-CONTEXT REVIEW
 You are yourself the fresh-context instance for the open web: nothing here relies on a prior
 session's memory of "how things are out there." No further review applies to the research itself;
