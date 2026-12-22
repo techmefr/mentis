@@ -653,6 +653,11 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| mifune | leads an authorised test campaign and merges the findings | ✅ (written 2026-12-22; not dogfooded yet) |
+| roland | bounded load test on an authorised non-production target | ✅ (written 2026-12-22; not dogfooded yet) |
+| morgan | leads an authorised pentest within a written scope | ✅ (written 2026-12-22; not dogfooded yet) |
+| trainman | maps the exposed surface inside the authorised scope, never exploits | ✅ (written 2026-12-22; not dogfooded yet) |
+| hamann | compliance gap audit (ISO 27001, SOC 2, NIS2, HDS), never certifies | ✅ (written 2026-12-22; not dogfooded yet) |
 | serph | data-protection reading (GDPR and national equivalents), never edits, not legal advice | ✅ (written 2026-12-22; not dogfooded yet) |
 | eomer | reviews a Java diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
 | haldir | reviews a Kotlin/Android diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
