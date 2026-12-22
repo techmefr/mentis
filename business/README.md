@@ -55,6 +55,7 @@ checklist assembled from public sources, not professional advice, and each one s
 | Block | Function | When |
 |---|---|---|
 | `data-protection` | legal | a feature collects, stores, exports or shares personal data, or a new third party will receive it |
+| `compliance-gap-analysis` | legal | a plan or system is checked against ISO/IEC 27001, SOC 2 or HDS before building or before an audit |
 | `licence-compliance` | legal | adding a dependency, vendoring code, or shipping something that bundles third-party code |
 | `legal-documents` | legal | before a first launch/public beta, charging, self-service signup, a new country, or a new subprocessor |
 | `regulatory-watch` | legal | before writing a regulatory obligation into a document, plan or estimate; periodically as an audit |

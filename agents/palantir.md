@@ -36,6 +36,9 @@ Nothing here is cached as "already known."
    independent sources), sourced-but-single-origin (flagged), or explicitly unverifiable — never
    stop on "found something that sounds right."
 
+Set a search budget, trace a claim to its primary source (two pages copying one origin are one source), and
+never put an internal project or host name in a query.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - WebSearch, WebFetch — the core of the job.

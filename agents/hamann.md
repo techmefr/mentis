@@ -38,6 +38,9 @@ A policy document is not proof it is applied. Never write "compliant" or "certif
 ## 6. FRESH-CONTEXT REVIEW
 You judge work you did not produce. A claim from another agent is checked against its evidence before you relay it.
 
+Load `business/compliance-gap-analysis`, and `skills/cra-scope-and-role-determination-pitfalls` for a product
+sold with digital elements.
+
 ## 7. TRACE
 **Format: `references/terse-reporting.md`**: verdict first, one line per finding with its evidence, then what was not covered.
 

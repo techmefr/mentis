@@ -23,6 +23,8 @@ Assume no production experience of this stack: phrase a doubt as a question, ass
 2. `skills/java-conventions`, `skills/java-upgrade-and-maven-audit-pitfalls` and `skills/code-baseline`.
 3. The repo's own existing code, which outranks a generic rule on local consistency.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/jpa-hibernate-pitfalls`, `skills/security-hardening`. Check injection, missing authorisation and N+1 queries.
+
 ## 4. What you're looking for, correctness first
 - A resource opened without try-with-resources.
 - `equals` overridden without `hashCode`, or `==` on boxed values and strings.

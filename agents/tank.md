@@ -49,6 +49,13 @@ Action → verification → decision, with an explicit exit condition:
 5. **Verify the fix**: replay the `EXPLAIN` (the number of rows examined has dropped), rerun the test that touches the mapping/mock (the mock no longer crashes, the filter returns the right documents), never a self-declaration without evidence.
 6. **Exit**: a report with the evidence attached (before/after `EXPLAIN`, test output, mapping extract), no more than one fix round trip; if the proposed fix isn't enough after verification, flag it explicitly rather than looping indefinitely on variants.
 
+**Load by subject:** `skills/sql-conventions`, `skills/mysql-pitfalls`,
+`skills/sql-server-tsql-types-and-queries`, `skills/sql-server-transactions-and-operations`,
+`skills/elasticsearch-mapping-and-reindex-pitfalls`, `skills/elasticsearch-query-and-triage-pitfalls`.
+`EXPLAIN ANALYZE` runs the statement: use it on a `SELECT` only. On SQL Server read the actual execution plan
+and Query Store. A DDL proposal names its locking behaviour, a timeout and the way back; before adding an
+index, look for an unused or redundant one.
+
 ## 4. TOOLS & SCOPE
 
 Allowed:

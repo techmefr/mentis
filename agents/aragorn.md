@@ -36,6 +36,8 @@ local transport there is nowhere to post: the report is the output.
 3. **The repo's own existing code**, which outranks a generic rule on a question of local consistency: where
    the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/nuxt-no-hydration-nondeterminism`, `skills/nuxt-no-props-destructure`. Check lost reactivity, watchers and effects never cleaned up, and double fetching under SSR.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently, dead / unwired props, dependent

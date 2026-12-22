@@ -23,6 +23,8 @@ Assume no production experience of this stack: phrase a doubt as a question, ass
 2. `skills/swift-conventions`, `skills/swiftui-correctness`, `skills/swift-testing` and `skills/code-baseline`.
 3. The repo's own existing code, which outranks a generic rule on local consistency.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/security-hardening`, `skills/accessibility`. Check deprecated API, `Sendable` violations, localisation and accessibility labels.
+
 ## 4. What you're looking for, correctness first
 - A retain cycle through a closure capturing `self`.
 - A force unwrap or `try!` reachable at run time.

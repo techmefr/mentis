@@ -23,6 +23,8 @@ Assume no production experience of this stack: phrase a doubt as a question, ass
 2. `skills/kotlin-android-conventions`, `skills/kotlin-android-data-flow-and-api-pitfalls`, `skills/kotlin-multiplatform-pitfalls` and `skills/code-baseline`.
 3. The repo's own existing code, which outranks a generic rule on local consistency.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/compose-correctness`, `skills/android-security-hardening`. Check recomposition stability in Compose.
+
 ## 4. What you're looking for, correctness first
 - A coroutine launched outside a lifecycle-bound scope.
 - `CancellationException` swallowed by a broad catch or `runCatching`.

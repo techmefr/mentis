@@ -35,6 +35,8 @@ file holds only what is specific to React.
    where the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule
    solo.
 
+Check request waterfalls, bundle weight, and authorisation inside Server Actions; detect the store in use rather than assuming one.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently. React-specific: wrong or missing hook

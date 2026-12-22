@@ -1,7 +1,7 @@
 # Cross-cutting review axes
 
 > **Single source for what a review looks at beyond correctness and stack conventions.** The readers
-> (`aragorn`, `gimli`, `legolas`, `frodo`, `boromir`, `theoden`, `samwise`, `faramir`) each carry their own
+> (`aragorn`, `gimli`, `legolas`, `frodo`, `boromir`, `theoden`, `samwise`, `faramir`, `eomer`, `haldir`, `arwen`, `eowyn`) each carry their own
 > correctness list and their own convention set — that part is stack-specific and stays with them. These axes
 > are not: an inaccessible button, an unvalidated input reaching a query, new behaviour with no test and a
 > swallowed error are the same defects in every language.
@@ -143,6 +143,10 @@ by its effect on a reasonable user, not by the spec's silence.
 | `boromir` | Go | 2 security, 3 tests, 5 diagnosability, 6 contract, 7 deletion |
 | `theoden` | C#/.NET | 2 security, 3 tests, 5 diagnosability, 6 contract, 7 deletion |
 | `samwise` | Python | 2 security, 3 tests, 5 diagnosability, 6 contract, 7 deletion |
+| `eomer` | Java | 2 security, 3 tests, 5 diagnosability, 6 contract, 7 deletion |
+| `haldir` | Kotlin/Android | 1 accessibility, 2 security, 3 tests, 7 deletion, 8 words |
+| `arwen` | Swift/iOS | 1 accessibility, 2 security, 3 tests, 7 deletion, 8 words |
+| `eowyn` | Angular | 1 accessibility, 3 tests, 4 cost, 7 deletion, 8 words |
 
 A reader whose correctness list already covers an axis item (secrets in storage for `faramir`, N+1 for `gimli`,
 test doctrine for `legolas`) doesn't report it twice — the axis is there to catch the gap, not to duplicate.

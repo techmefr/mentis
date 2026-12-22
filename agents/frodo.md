@@ -37,6 +37,8 @@ not asked.
    where the repo already does otherwise everywhere, note the inconsistency rather than imposing a rule
    solo.
 
+**Pitfall blocks**, loaded when the diff touches their subject: `skills/node-async-performance`, `skills/nestjs-reliability`. Check a blocked event loop, a missing guard or authorisation, unlisted input fields and shutdown handling.
+
 ## 4. What you're looking for (in order of priority)
 
 1. **Correctness first**: real bugs, regressions, behaviours changed silently:

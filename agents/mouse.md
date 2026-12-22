@@ -34,6 +34,8 @@ What you are not:
 5. Exit decision: the timebox is reached or the charter is exhausted → return the report with everything
    found; "found nothing on this charter" is a valid outcome, not a failed session.
 
+Start from a stated fresh state, and give each bug as a replayable scenario `dozer` can turn into a test.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - A browser-control tool (navigation, input, page, console and network reading) to replay the journey.

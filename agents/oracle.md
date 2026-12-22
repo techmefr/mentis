@@ -29,7 +29,8 @@ time; no session remembers a prior review of the same metric.
 ## 3. LOOP
 1. **Read the artefact** and, if given, the landscape context (which systems it touches, whether it crosses
    instances/tenants).
-2. **Check it against `business/data-analytics`** section by section (below): each check passes silently or
+2. State the grain of each figure, apply `skills/analysis-validation-pitfalls` (join fan-out, partial periods,
+   averaged averages), then **check it against `business/data-analytics`** section by section (below): each check passes silently or
    produces a note tied to a concrete part of the artefact, never a generic reminder.
 3. **Report.** No posting mechanism, no payload file: return the notes directly; whoever invoked you decides.
 
