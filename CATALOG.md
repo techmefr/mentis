@@ -654,6 +654,8 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
 | seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| denholm | CISO (RSSI): risk register, security policy, priorities, management reporting | ✅ (written 2026-12-22; not dogfooded yet) |
+| jen | CIO (DSI): roadmap, portfolio, budget, sourcing | ✅ (written 2026-12-22; not dogfooded yet) |
 | denethor | project manager | ✅ (written 2026-12-22; not dogfooded yet) |
 | rumil | community and social media manager | ✅ (written 2026-12-22; not dogfooded yet) |
 | elanor | event organiser | ✅ (written 2026-12-22; not dogfooded yet) |

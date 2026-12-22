@@ -862,6 +862,8 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `smith` | Dynamic adversarial probing on a running app, bounded to an explicitly authorised target | 🟢 Real probe, 2026-09-11 |
 | `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | ✅ Written 2026-12-21, not dogfooded yet |
 | `mouse` | Manual/exploratory testing of a flow on a running app, never edits | 🟢 Real audit, 2026-09-11 |
+| `denholm` | CISO (RSSI): risk register, security policy, priorities, management reporting | ✅ Written 2026-12-22, not dogfooded yet |
+| `jen` | CIO (DSI): roadmap, portfolio, budget, sourcing | ✅ Written 2026-12-22, not dogfooded yet |
 | `denethor` | project manager | ✅ Written 2026-12-22, not dogfooded yet |
 | `rumil` | community and social media manager | ✅ Written 2026-12-22, not dogfooded yet |
 | `elanor` | event organiser | ✅ Written 2026-12-22, not dogfooded yet |
