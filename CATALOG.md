@@ -652,8 +652,8 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | sparks | real-world performance audit of a live page/screen (Web Vitals, network waterfall, main-thread work), never edits | ✅ (written 2026-08-10, filling the one live-site audit axis the roster was missing — SEO/a11y/functional/security static+dynamic all already had one, performance only had the authoring-time `webperf` skill; not dogfooded yet) |
 | link | technical a11y audit of a live page/site, never edits | ✅ (not dogfooded yet) |
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
-| seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched; again 2026-12-28 on a NixOS configuration repo: 4 majors and 3 minors, run as a prompt below declared effort) |
-| smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
+| seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched; again 2026-12-28 on a NixOS configuration repo: 4 majors and 3 minors, run as a prompt below declared effort; again 2026-12-29 on a web app: 5 majors, 4 confirmed live by smith and 1 not testable there) |
+| smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | 🟢 (probe of 2026-09-11; again, run 2026-12-29 on a local self-hosted web app, given as a prompt, tool blocking and model not exercised: bypasses confirmed with exact requests) |
 | denholm | CISO (RSSI): risk register, security policy, priorities, management reporting | ✅ (written 2026-12-22; not dogfooded yet) |
 | jen | CIO (DSI): roadmap, portfolio, budget, sourcing | ✅ (written 2026-12-22; not dogfooded yet) |
 | denethor | project manager | ✅ (written 2026-12-22; not dogfooded yet) |
@@ -687,8 +687,8 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | cirdan | legal document reader | ✅ (written 2026-12-22; not dogfooded yet) |
 | mifune | leads an authorised test campaign and merges the findings | ✅ (written 2026-12-22; not dogfooded yet) |
 | roland | bounded load test on an authorised non-production target | ✅ (written 2026-12-22; not dogfooded yet) |
-| morgan | leads an authorised pentest within a written scope | ✅ (written 2026-12-22; not dogfooded yet) |
-| trainman | maps the exposed surface inside the authorised scope, never exploits | ✅ (written 2026-12-22; not dogfooded yet) |
+| morgan | leads an authorised pentest within a written scope | ✅ (written 2026-12-22; not dogfooded yet: in the 2026-12-29 run the main session led in its place) |
+| trainman | maps the exposed surface inside the authorised scope, never exploits | 🟢 (first run 2026-12-29 on a local self-hosted web app, given as a prompt, tool blocking and model not exercised) |
 | hamann | compliance gap audit (ISO 27001, SOC 2, NIS2, HDS), never certifies | ✅ (written 2026-12-22; not dogfooded yet) |
 | serph | data-protection reading (GDPR and national equivalents), never edits, not legal advice | ✅ (written 2026-12-22; not dogfooded yet) |
 | eomer | reviews a Java diff or MR | ✅ (written 2026-12-22; not dogfooded yet) |
@@ -2740,3 +2740,9 @@ real gap, not to pile things up.
 - `hooks/repeat-brake.sh`: opt-in, refuses the third identical tool call in a row and tells the agent to stop from the seventh. 🟡, unit-tested only. Idea from public descriptions of an open-source agent, nothing copied.
 - `agent-sandbox-egress-pitfalls`: the container image is chosen by the operator, never by the model (own guidance).
 - `sysadmin` and `seraph`: corrections from their runs of 2026-12-28 on a NixOS server and its configuration repo. No hook was exercised in those runs; `smith` and `morgan` were not run.
+
+### First pentest team run, 2026-12-29
+
+- `trainman`, `seraph`, `smith` on a local, network-sealed web app under a written scope: definitions given as prompts, the lead played by the main session.
+- Fixed from it: local-target rules and tool fallbacks (`trainman`), server-side and failure-path checks, confidence levels (`seraph`), two paths deciding one permission, cleanup before creating (`smith`), reproduction delegated because the lead has no shell (`morgan`).
+- Still not exercised: `morgan` as an agent, tool blocking, declared models.

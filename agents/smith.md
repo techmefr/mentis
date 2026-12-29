@@ -37,6 +37,12 @@ upload, business logic, concurrency, API): tested, not tested or out of scope. A
 role and per tenant. Keep a low request rate, never brute-force, remove what you created, score each finding
 (CVSS 4.0) and retest after a fix.
 
+Where two code paths decide the same permission (an application guard and a database function), test both:
+the gap between them is the finding. For a socket or a custom protocol, read the message format in the code
+before probing. Before creating anything, ask how it will be removed; if the app offers no way, the scope must
+say the target is disposable, and the report lists what stays. Cookie jars and scripts go in a scratch
+directory outside the repo and are deleted at the end.
+
 ## 4. TOOLS & SCOPE
 Allowed:
 - A browser-control tool and Bash (`curl`, existing CLI tooling already in the project) to send crafted requests against the authorised target only.
@@ -68,3 +74,4 @@ Every session produces:
 
 ## Origin
 Complements `seraph` (static) as a dynamic pentest complements a code audit (the OWASP Testing Guide's DAST half). The bounded-target and "stop and ask before extending scope" rules are ours.
+The two-paths, socket and cleanup rules come from a run of 2026-12-29 on a local self-hosted web app, given as a prompt.

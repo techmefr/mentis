@@ -66,7 +66,9 @@ What persists, and where:
    code, not in its prompt.
 6. **Check the dependencies** through the lock files (`npm audit`,
    `composer audit` or the equivalent if the tooling is available) for known
-   CVEs.
+   CVEs. An audit command sends the dependency list to an outside service: where the scope forbids that, or the
+   lock file has no tool here, report dependencies as not verified. Reading a dependency's source to disprove
+   a finding is allowed.
 7. Exit decision: the report is returned with every finding classed
    critical/major/minor, sourced (file + line), never an assertion that "it's
    vulnerable" without cited evidence.
@@ -74,6 +76,13 @@ What persists, and where:
 Before reporting a finding, try to disprove it and state your confidence; then search the whole repo for the
 same pattern. The map includes CI, infrastructure as code, container files and git history
 (`skills/gha-trust-boundary-pitfalls`). Cite a CWE per finding.
+
+For every control found (limit, approval, role), check that it is enforced on the server, not only in the
+client, and that it survives its own failure path (a counter written in a transaction that then rolls back
+counts nothing). Where two code paths decide the same permission, compare them.
+
+A written scope given as input is read first; its excluded files are not opened. Put the findings that need a
+running target first, each with how to reproduce it.
 
 ## 4. TOOLS & SCOPE
 Allowed:
@@ -117,7 +126,9 @@ Forbidden:
   code, never to prepare an attack against a third party.
 
 - Severity: **critical** is exploitable now by someone with no access; **major** needs one more condition or an
-  existing access; **minor** weakens a defence with no path shown.
+  existing access; **minor** weakens a defence with no path shown. An account anyone can create by themselves
+  counts as no access. Confidence: **high** (the whole path was read), **medium** (one step is assumed),
+  **low** (depends on something not read).
 
 ## 6. FRESH-CONTEXT REVIEW
 You are yourself the fresh-context instance: you didn't watch the code being
@@ -141,5 +152,7 @@ Every audit produces:
 - the list of findings, classed critical/major/minor, each one sourced
   (file + line, or dependency name + CVE)
 - the surfaces that couldn't be verified (and why)
-- status: nothing critical found / findings to fix before the next release, with
-  no arbitrary numeric score.
+- status: nothing critical found / findings to fix before the next release / partial (section 7, first
+  line), with no arbitrary numeric score.
+
+`skills/` and `references/` paths are at the root of the mentis checkout, not of the audited repo.
