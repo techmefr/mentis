@@ -896,7 +896,7 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `mifune` | leads an authorised test campaign and merges the findings | ✅ Written 2026-12-22, not dogfooded yet |
 | `roland` | bounded load test on an authorised non-production target | ✅ Written 2026-12-22, not dogfooded yet |
 | `morgan` | leads an authorised pentest within a written scope | ✅ Written 2026-12-22, not dogfooded yet |
-| `trainman` | maps the exposed surface inside the authorised scope, never exploits | ✅ Written 2026-12-22, not dogfooded yet |
+| `trainman` | maps the exposed surface inside the authorised scope, never exploits | 🟢 Real run, 2026-12-29 |
 | `hamann` | compliance gap audit (ISO 27001, SOC 2, NIS2, HDS), never certifies | ✅ Written 2026-12-22, not dogfooded yet |
 | `serph` | Data-protection reading, GDPR and national equivalents; not legal advice | ✅ Written 2026-12-22, not dogfooded yet |
 | `eomer` | Reviews a Java diff or MR | ✅ Written 2026-12-22, not dogfooded yet |
@@ -1267,11 +1267,11 @@ stable and applied. The honest breakdown:
 |---|---:|---|
 | 🧩 Skills | 458 | 🟢 9 marked real production use; the rest 🟡 |
 | 💼 Business blocks | 55 | 🟡 by contract — the layer can't reach higher, see [`business/README.md`](./business/README.md) |
-| 🤖 Agents | 35 | 🟢 22 with real production or dogfooded experience — full list in `CATALOG.md`; the rest written, not dogfooded |
+| 🤖 Agents | 35 | 🟢 23 with real production or dogfooded experience — full list in `CATALOG.md`; the rest written, not dogfooded |
 | 🪝 `hooks/` | 14 scripts (4 wired set, 10 opt-in) | Wired into one real repo on 2026-09-09, which is where two defects in `guard-test-changes` came from (18 cases now) and one false positive in `block-installs` (77 checks, including the executable bit it had been missing since August). The gate pair is inert outside the mentis pipeline; `block-installs.sh` is the one worth wiring anywhere an agent has a shell |
 | 🧪 `bin/` | 12 scripts | 43 checks across the two review transports — the local one is exercised, the forge one is ported and unit-tested but has **not** run against a live MR in this form; the two that measure the repo itself (depth table, citations) carry 42 more |
 
-**Latest round** (2026-12-29): an opt-in brake on identical tool calls ([`hooks/repeat-brake.sh`](./hooks/README.md), 🟡), the rule that a model never picks its own container image, and the corrections from the first real runs of `sysadmin` and `seraph` on a server.
+**Latest round** (2026-12-29): an opt-in brake on identical tool calls ([`hooks/repeat-brake.sh`](./hooks/README.md), 🟡), the rule that a model never picks its own container image, and the corrections from the first real runs of `sysadmin` and `seraph` on a server; then a first pentest team run on a local app, with its corrections to `trainman`, `seraph`, `smith` and `morgan`.
 
 **Before that** (2026-10-20): the plan block now cuts work as vertical slices and `tdd` runs per slice,
 with the default-fail contract unchanged; guardrails carry their positive form beside the `Never` line;
