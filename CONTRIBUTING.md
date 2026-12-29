@@ -35,7 +35,7 @@ to give one), but **the PR itself, and the trail it leaves, is mandatory**.
 bash bin/pre-push
 ```
 
-Fourteen suites, 2,902 checks. A red suite is a red PR — the gate refuses the push
+Fourteen suites, 2,919 checks. A red suite is a red PR — the gate refuses the push
 locally, before CI ever sees it. `bash bin/install-git-hooks.sh` wires it once per
 clone.
 

@@ -652,7 +652,7 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | sparks | real-world performance audit of a live page/screen (Web Vitals, network waterfall, main-thread work), never edits | ✅ (written 2026-08-10, filling the one live-site audit axis the roster was missing — SEO/a11y/functional/security static+dynamic all already had one, performance only had the authoring-time `webperf` skill; not dogfooded yet) |
 | link | technical a11y audit of a live page/site, never edits | ✅ (not dogfooded yet) |
 | mouse | manual/exploratory testing of a flow on a running app, never edits | ✅ (not dogfooded yet) |
-| seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched) |
+| seraph | dedicated static security audit (OWASP, secrets, dependencies), read-only, never active exploitation | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: 4 sourced majors, findings traced into the vendor packages' own source, not pattern-matched; again 2026-12-28 on a NixOS configuration repo: 4 majors and 3 minors, run as a prompt below declared effort) |
 | smith | dynamic adversarial probing (auth bypass, injection, IDOR) on an explicitly authorised running target, complements seraph's static audit, never edits | ✅ (written 2026-08-10, filling a real gap: nobody in the roster attempted a live exploit, only static audit and functional exploration; not dogfooded yet) |
 | denholm | CISO (RSSI): risk register, security policy, priorities, management reporting | ✅ (written 2026-12-22; not dogfooded yet) |
 | jen | CIO (DSI): roadmap, portfolio, budget, sourcing | ✅ (written 2026-12-22; not dogfooded yet) |
@@ -702,7 +702,7 @@ checklist doesn't need a reader, only an artefact (a query, a dashboard) does.
 | persephone | writes Flutter/Dart code | ✅ (written 2026-12-22; not dogfooded yet) |
 | merovingian | prepares releases and CI/CD changes, never ships | ✅ (written 2026-12-22; not dogfooded yet) |
 | bilbo | writes technical documentation from the code | ✅ (written 2026-12-22; not dogfooded yet) |
-| sysadmin | read-only diagnosis of a named Linux host, container or cluster (services, logs, disk, network, Docker, Kubernetes), proposes changes as text, never executes them | ✅ (written 2026-12-21, filling a real gap: no agent covered live host state; not dogfooded yet) |
+| sysadmin | read-only diagnosis of a named Linux host, container or cluster (services, logs, disk, network, Docker, Kubernetes), proposes changes as text, never executes them | 🟢 (first real run 2026-12-28, on a freshly installed NixOS server: verdict backed by evidence, nothing changed; run as a prompt, tool blocking not exercised; gaps found are fixed) |
 | architect | periodic architecture-debt audit (git hot-spots, deletion test, prioritised report) | 🟢 (dogfooded 2026-08-07 on `formation-laravel`: caught a real OSDD boundary leak and a dead access-control scope, applied the deletion test to correctly rule out two candidates) |
 | palantir | open-web research (advisories, fact-checking, market practice beyond training cutoff), sourced/dated answer, never edits | 🟢 (dogfooded 2026-08-07: cross-checked a Bun-runtime-evasion claim against 4 independent sources, surfaced a real interpretation split between them instead of flattening it) |
 | oracle | business-layer reader for a KPI/dashboard/analytics-query artefact against `business/data-analytics`, advisory notes only, never a gate (business/README.md's weaker contract) | ✅ (written 2026-08-11, the first business-layer agent — no internal BI expertise behind it, phrases thin-confidence findings as questions like `gimli`; not dogfooded yet) |
@@ -2734,3 +2734,9 @@ in the single template → we credit `Origin`. See the adoption checklist in `CO
 That's what guarantees: nobody upstream breaks our workflow, and everything is written the same
 way (maintainable). The backlog above is our enrichment queue, we dip into it when a step has a
 real gap, not to pile things up.
+
+### Repetition brake and first server dogfood, 2026-12-29
+
+- `hooks/repeat-brake.sh`: opt-in, refuses the third identical tool call in a row and tells the agent to stop from the seventh. 🟡, unit-tested only. Idea from public descriptions of an open-source agent, nothing copied.
+- `agent-sandbox-egress-pitfalls`: the container image is chosen by the operator, never by the model (own guidance).
+- `sysadmin` and `seraph`: corrections from their runs of 2026-12-28 on a NixOS server and its configuration repo. No hook was exercised in those runs; `smith` and `morgan` were not run.

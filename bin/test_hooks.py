@@ -778,5 +778,44 @@ expect("correction: a malformed payload allows", subprocess.run(["bash", CORR], 
 for name in ("gate-ui-a11y.sh", "gate-ui-a11y.py", "detect-correction.sh", "detect-correction.py"):
     expect(f"hooks/{name} exists and is executable", os.access(os.path.join(HOOKS_DIR, name), os.X_OK), True)
 
+print("\n-- repeat-brake: opt-in brake on identical calls in a row")
+BRAKE = os.path.join(HOOKS_DIR, "repeat-brake.sh")
+brake_env = dict(os.environ, MENTIS_REPEAT_DIR=tempfile.mkdtemp(prefix="mentis-brake-"),
+                 MENTIS_REPEAT_LIMIT="", MENTIS_REPEAT_STOP="", MENTIS_REPEAT_EXEMPT="")
+
+
+def brake(command, session="s1", env=None, **extra):
+    payload = {"tool_name": "Bash", "tool_input": {"command": command}, "session_id": session}
+    payload.update(extra)
+    r = subprocess.run(["bash", BRAKE], input=json.dumps(payload), capture_output=True, text=True,
+                       env=env or brake_env)
+    return r.returncode, r.stderr
+
+
+expect("brake: two identical calls pass", [brake("ls")[0], brake("ls")[0]], [0, 0])
+expect("brake: the third is refused", brake("ls")[0], 2)
+for _ in range(3):
+    brake("ls")
+code, err = brake("ls")
+expect("brake: the seventh says to stop", (code, "Stop." in err), (2, True))
+expect("brake: another call passes", brake("pwd")[0], 0)
+expect("brake: and starts the count again", brake("ls")[0], 0)
+brake("ls")
+expect("brake: a different description is the same call",
+       brake("ls", tool_input={"command": "ls", "description": "again"})[0], 2)
+expect("brake: sessions count apart", brake("ls", "s2")[0], 0)
+expect("brake: subagents count apart", brake("ls", agent_id="a1")[0], 0)
+brake("ls", hook_event_name="UserPromptSubmit")
+expect("brake: a new prompt starts again", brake("ls")[0], 0)
+polling = dict(brake_env, MENTIS_REPEAT_EXEMPT="gh pr checks*")
+expect("brake: an exempt command repeats freely",
+       [brake("gh pr checks 1", "s3", polling)[0] for _ in range(5)], [0] * 5)
+early = dict(brake_env, MENTIS_REPEAT_LIMIT="2")
+expect("brake: the limit can be set", [brake("id", "s4", early)[0] for _ in range(2)], [0, 2])
+expect("brake: a malformed payload allows", subprocess.run(["bash", BRAKE], input="nope", capture_output=True,
+                                                           text=True, env=brake_env).returncode, 0)
+for name in ("repeat-brake.sh", "repeat-brake.py"):
+    expect(f"hooks/{name} exists and is executable", os.access(os.path.join(HOOKS_DIR, name), os.X_OK), True)
+
 print(f"\n{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)

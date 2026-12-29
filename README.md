@@ -9,7 +9,7 @@
   <img alt="skills" src="https://img.shields.io/badge/skills-458-2f6feb?style=flat-square">
   <img alt="agents" src="https://img.shields.io/badge/agents-35-8250df?style=flat-square">
   <img alt="business blocks" src="https://img.shields.io/badge/business%20blocks-55-6e7781?style=flat-square">
-  <img alt="hooks" src="https://img.shields.io/badge/hooks-13-bf8700?style=flat-square">
+  <img alt="hooks" src="https://img.shields.io/badge/hooks-14-bf8700?style=flat-square">
   <img alt="tests" src="https://img.shields.io/badge/tests-13%20suites%20%C2%B7%20663%20checks-1a7f37?style=flat-square">
   <img alt="status" src="https://img.shields.io/badge/status-active%20demonstrator-orange?style=flat-square">
   <a href="./LICENSING.md"><img alt="licence" src="https://img.shields.io/badge/licence-AGPL--3.0--or--later%20%2B%20commercial-1a7f37?style=flat-square"></a>
@@ -860,7 +860,7 @@ names exist to signal: `laravel-architect` never writes, the seven builders neve
 | `dozer` | Writes the test suite (test-casebook, default-FAIL); tests only, never implementation | 🟢 Real run, 2026-09-11 |
 | `seraph` | Static security audit (code/config/dependencies), read-only, complements `/security-review` | 🟢 Real audit, 2026-09-11 |
 | `smith` | Dynamic adversarial probing on a running app, bounded to an explicitly authorised target | 🟢 Real probe, 2026-09-11 |
-| `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | ✅ Written 2026-12-21, not dogfooded yet |
+| `sysadmin` | Read-only diagnosis of a named host, container or cluster; changes proposed as text, never run | 🟢 Real server, 2026-12-28 |
 | `mouse` | Manual/exploratory testing of a flow on a running app, never edits | 🟢 Real audit, 2026-09-11 |
 | `denholm` | CISO (RSSI): risk register, security policy, priorities, management reporting | ✅ Written 2026-12-22, not dogfooded yet |
 | `jen` | CIO (DSI): roadmap, portfolio, budget, sourcing | ✅ Written 2026-12-22, not dogfooded yet |
@@ -1157,7 +1157,7 @@ produced diff. If that ever fails, the two transports have drifted and every rea
 
 ## Maintaining this repo
 
-**Fourteen suites, 2,902 checks**, listed once in `bin/pre-push`:
+**Fourteen suites, 2,919 checks**, listed once in `bin/pre-push`:
 
 | Suite | Covers |
 |---|---|
@@ -1267,11 +1267,13 @@ stable and applied. The honest breakdown:
 |---|---:|---|
 | 🧩 Skills | 458 | 🟢 9 marked real production use; the rest 🟡 |
 | 💼 Business blocks | 55 | 🟡 by contract — the layer can't reach higher, see [`business/README.md`](./business/README.md) |
-| 🤖 Agents | 35 | 🟢 21 with real production or dogfooded experience — full list in `CATALOG.md`; the rest written, not dogfooded |
-| 🪝 `hooks/` | 13 scripts (4 wired set, 9 opt-in) | Wired into one real repo on 2026-09-09, which is where two defects in `guard-test-changes` came from (18 cases now) and one false positive in `block-installs` (77 checks, including the executable bit it had been missing since August). The gate pair is inert outside the mentis pipeline; `block-installs.sh` is the one worth wiring anywhere an agent has a shell |
+| 🤖 Agents | 35 | 🟢 22 with real production or dogfooded experience — full list in `CATALOG.md`; the rest written, not dogfooded |
+| 🪝 `hooks/` | 14 scripts (4 wired set, 10 opt-in) | Wired into one real repo on 2026-09-09, which is where two defects in `guard-test-changes` came from (18 cases now) and one false positive in `block-installs` (77 checks, including the executable bit it had been missing since August). The gate pair is inert outside the mentis pipeline; `block-installs.sh` is the one worth wiring anywhere an agent has a shell |
 | 🧪 `bin/` | 12 scripts | 43 checks across the two review transports — the local one is exercised, the forge one is ported and unit-tested but has **not** run against a live MR in this form; the two that measure the repo itself (depth table, citations) carry 42 more |
 
-**Latest round** (2026-10-20): the plan block now cuts work as vertical slices and `tdd` runs per slice,
+**Latest round** (2026-12-29): an opt-in brake on identical tool calls ([`hooks/repeat-brake.sh`](./hooks/README.md), 🟡), the rule that a model never picks its own container image, and the corrections from the first real runs of `sysadmin` and `seraph` on a server.
+
+**Before that** (2026-10-20): the plan block now cuts work as vertical slices and `tdd` runs per slice,
 with the default-fail contract unchanged; guardrails carry their positive form beside the `Never` line;
 the two skill-trigger blocks are fused into `skill-trigger-evals`; deferrals are recorded in
 `specs/<NNN>/debt.md` (`over-engineering-review` section 2). New method blocks, all 🟡 and none run on a real
@@ -1284,7 +1286,7 @@ reference for other languages. Rule B now has a clean-room procedure for sources
 and description now name the tools that read `AGENTS.md`; mentis is written for Claude Code and none of the
 other tools has been tried against it.
 
-**Since the last round** (2026-10-19): the install guard `hooks/block-installs.sh` now refuses most of its
+**Earlier** (2026-10-19): the install guard `hooks/block-installs.sh` now refuses most of its
 known bypasses (python -m pip, installers by path, bare yarn, uv sync, piped scripts, installs inside
 containers; the hooks suite is at 441 checks, the remaining gaps are listed in
 [`hooks/README.md`](./hooks/README.md)); Rule E makes the spec-kit cycle the one spec process

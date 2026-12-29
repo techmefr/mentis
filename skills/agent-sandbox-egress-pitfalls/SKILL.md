@@ -42,6 +42,7 @@ parsed is not verified.
 - Never leave a vendor-run web search or fetch tool on in a job that reads untrusted text; the allowlist does not
   cover it. Switch it off, or scope it and test the scope (§2.4).
 - Never mount a container runtime socket into the sandbox (§3).
+- Never let the model choose the container image it runs in (§3).
 - Never run a weaker nested mode without writing down what it gives up (§3).
 - Never describe a local interpreter filter as a sandbox for hostile code (§4).
 - This block restates the sandbox runtime's documentation and a code-agent framework's guide as of the
