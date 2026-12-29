@@ -4,7 +4,7 @@ The only enforcement in this repo. Everything else is markdown that an agent rea
 because some guarantees **cannot** be written instructions: a rule holds right up to the moment it is
 inconvenient, and the moment it is inconvenient is exactly the moment it matters.
 
-Three guarantees, five scripts (nine more hooks, all opt-in, are described at the end of this file, with an environment-variable table and a wiring snippet):
+Three guarantees, five scripts (ten more hooks, all opt-in, are described at the end of this file, with an environment-variable table and a wiring snippet):
 
 | Guarantee | Script(s) | Event |
 |---|---|---|
@@ -411,6 +411,10 @@ All are read from the human's environment before the session; nothing in a diff 
 | `MENTIS_CORRECTIONS_LOG` | `detect-correction` | log file | `~/.mentis-corrections.jsonl` |
 | `MENTIS_SESSION_START_SOURCES` | `session-start-using-mentis` | session sources that print the reminder | `clear`, `compact` |
 | `MENTIS_USING_MENTIS` | `session-start-using-mentis` | path of the `using-mentis` block | searched |
+| `MENTIS_REPEAT_LIMIT` | `repeat-brake` | identical call in a row refused from this count | 3 |
+| `MENTIS_REPEAT_STOP` | `repeat-brake` | count from which the agent is told to stop | 7 |
+| `MENTIS_REPEAT_EXEMPT` | `repeat-brake` | comma-separated globs on tool name or command, never braked | none |
+| `MENTIS_REPEAT_DIR` | `repeat-brake` | state directory | `~/.mentis-repeat-brake` |
 | `MENTIS_EVIDENCE_DIR`, `MENTIS_READ_LOG` | `verify-gate`, `record-read` | evidence directory, read log | `.claude/evidence`, per repo |
 
 ## Opt-in command and config hooks (2026-10-02, second set)
@@ -534,3 +538,36 @@ Origin: the five ideas come from the MIT-licensed `affaan-m/ECC` hook set (a no-
 protector, a commit-quality check, a safety guard) read 2026-10-02, and from the session-start context
 re-injection pattern. Rewritten here as readable shell and python that fail open, anchored on the command
 boundary instead of a substring match, with the message and config rules of this repository.
+
+## Opt-in repetition brake
+
+One hook, **off until wired**.
+
+| Script | Event | Job |
+|---|---|---|
+| `repeat-brake.sh` + `.py` | `PreToolUse` on any tool, and `UserPromptSubmit` to reset | Refuses the third identical tool call in a row, and from the seventh tells the agent to stop and report |
+
+The count is held by the script, not by the model: an agent looping on a call is the one least likely to
+notice. A call is the tool name plus its input without the `description` field; any other call starts the
+count again, sessions and subagents count apart, and a run is forgotten after 30 minutes. It cannot hand the
+earlier result back, it refuses and says to use it.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/repeat-brake.sh" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/repeat-brake.sh" } ] }
+    ]
+  }
+}
+```
+
+**Limits.** A loop that alternates two calls, or changes one character each time, is not seen. A call meant to
+repeat (polling a job) needs `MENTIS_REPEAT_EXEMPT`. It fails open. Checked by `bin/test_hooks.py`; **not yet
+used in a real session**, and 3 and 7 are starting values that were not measured here.
+
+Origin: the idea comes from public descriptions of the repetition brake of an open-source agent; no text or
+code was read or copied from it.

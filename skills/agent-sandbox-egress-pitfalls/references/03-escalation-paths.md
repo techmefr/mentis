@@ -18,6 +18,10 @@ limitations section names the first three.
    option only from trusted user-level configuration, never from project-local files in a checked-out
    repository, which would let an attacker-authored project raise its own permissions. Own guidance: apply that
    to every permission-widening option.
+6. **The image is a permission.** Whoever picks the container image picks the software, the default user and
+   the start-up command that run inside the sandbox. Never leave that choice to the model: the operator sets
+   the image, or an allowlist of images pinned by digest, and a request for any other one is refused (own
+   guidance, prompted by public descriptions of an agent that lets the model choose by default).
 
 ## 3.2 Mandatory deny paths
 1. **Some paths are always write-protected even inside an allowed path:** shell start-up files, git config files,

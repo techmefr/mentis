@@ -59,4 +59,8 @@ vendor-run web tools sit outside the sandbox allowlist and the practice of disab
 untrusted text. Not verified: that claim is the sample's own comment, not checked against the platform's current
 documentation, and nothing was run.
 
+Point 3.1.6 (the image is a permission), added 2026-12-29: own guidance. The case that prompted it was read in a
+secondary public description, with no open licence, of an open-source agent; no text copied, the agent's code
+not read.
+
 Independent verification 2026-10-21: 26 checked, 25 matched, 0 corrected, 1 unverified
